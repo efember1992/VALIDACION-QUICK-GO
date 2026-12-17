@@ -1,0 +1,2756 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EXTRAS FINAL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-soft: #f8fafc;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --success: #16a34a;
+    --success-hover: #15803d;
+    --success-soft: #dcfce7;
+    --success-text: #166534;
+    --danger: #dc2626;
+    --danger-hover: #b91c1c;
+    --danger-soft: #fee2e2;
+    --danger-text: #991b1b;
+    --warning: #d97706;
+    --warning-soft: #fef3c7;
+    --warning-text: #92400e;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+    --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.16);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #1e3a8a 100%);
+    color: #fff;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.18);
+  }
+
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .header-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .header-sub {
+    font-size: 12px;
+    color: #cbd5e1;
+    display: block;
+    margin-top: 2px;
+  }
+
+  .header-badge {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #e2e8f0;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Navigation Tabs */
+  .tabs-wrap {
+    max-width: 1680px;
+    margin: 16px auto 0;
+    padding: 0 16px;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 6px;
+    background: #e2e8f0;
+    border-radius: 12px 12px 0 0;
+    border: 1px solid var(--border-strong);
+    border-bottom: none;
+    scrollbar-width: thin;
+  }
+
+  .tabs button {
+    flex: 1 0 auto;
+    min-width: 128px;
+    border: 1px solid transparent;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: transparent;
+    color: #334155;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 11.5px;
+    letter-spacing: 0.01em;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+
+  .tabs button:hover {
+    background: rgba(255, 255, 255, 0.65);
+    color: var(--text);
+  }
+
+  .tabs button.on {
+    background: var(--surface);
+    color: var(--primary);
+    border-color: var(--border);
+    box-shadow: var(--shadow-sm);
+    font-weight: 700;
+  }
+
+  /* Main Container & Cards */
+  .container {
+    max-width: 1680px;
+    margin: 0 auto;
+    padding: 0 16px 32px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-top: none;
+    padding: 20px;
+    border-radius: 0 0 12px 12px;
+    box-shadow: var(--shadow-md);
+    animation: fadeIn 0.2s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(3px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card h2 {
+    margin: 0 0 14px;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.015em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Toolbars & Form Controls */
+  .toolbar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .toolbar > * {
+    flex: 1 1 140px;
+  }
+
+  .toolbar > label {
+    flex: 0 0 auto;
+    font-size: 12px;
+    color: #334155;
+  }
+
+  .toolbar > span {
+    flex: 0 0 auto;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  input, select, textarea {
+    padding: 9px 11px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    width: 100%;
+    font-size: 12.5px;
+    color: var(--text);
+    background: #fff;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    outline: none;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: #94a3b8;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 90px;
+  }
+
+  .search-row {
+    margin-bottom: 12px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .search-row > * {
+    flex: 1 1 180px;
+  }
+
+  /* Buttons */
+  .btn {
+    padding: 9px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+    background: #e2e8f0;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .btn:hover {
+    filter: brightness(0.96);
+    transform: translateY(-1px);
+  }
+
+  .btn:active {
+    transform: translateY(0);
+  }
+
+  .btnSubir { background: #fef08a; border-color: #eab308; color: #713f12; }
+  .btnPlantilla { background: #dbeafe; border-color: #93c5fd; color: #1e40af; }
+  .btnExportar { background: #dcfce7; border-color: #86efac; color: #166534; }
+  .btnGuardar { background: var(--success); color: #fff; }
+  .btnGuardar:hover { background: var(--success-hover); filter: none; }
+  .btnBorrar { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+
+  .btn-green { background: var(--success); color: #fff; }
+  .btn-green:hover { background: var(--success-hover); filter: none; }
+  .btn-blue { background: var(--primary); color: #fff; }
+  .btn-blue:hover { background: var(--primary-hover); filter: none; }
+  .btn-red { background: var(--danger); color: #fff; }
+  .btn-red:hover { background: var(--danger-hover); filter: none; }
+  .btn-gray { background: #f1f5f9; border-color: var(--border-strong); color: #334155; }
+  .btn-orange { background: #f59e0b; color: #fff; }
+  .btn-orange:hover { background: #d97706; filter: none; }
+
+  .btn-del-row {
+    background: var(--danger-soft);
+    color: var(--danger-text);
+    border: 1px solid #fecaca;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 11px;
+    transition: all 0.15s ease;
+  }
+
+  .btn-del-row:hover {
+    background: var(--danger);
+    color: #fff;
+  }
+
+  .del {
+    background: var(--danger-soft);
+    color: var(--danger-text);
+    border: 1px solid #fecaca;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 11px;
+    transition: all 0.15s ease;
+  }
+
+  .del:hover {
+    background: var(--danger);
+    color: #fff;
+  }
+
+  /* Tables & Sticky Headers */
+  .scroll {
+    overflow: auto;
+    max-height: 64vh;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  thead th {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #1e293b;
+    color: #f8fafc;
+    padding: 10px 10px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-bottom: 2px solid #0f172a;
+  }
+
+  thead th > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  td {
+    border-bottom: 1px solid var(--border);
+    padding: 7px 9px;
+    white-space: nowrap;
+    font-size: 12px;
+    color: #1e293b;
+    vertical-align: middle;
+  }
+
+  tbody tr:nth-child(even) {
+    background: #fafcff;
+  }
+
+  tbody tr:hover td {
+    background: #f1f5f9;
+  }
+
+  td input, td select {
+    padding: 5px 7px;
+    font-size: 12px;
+    height: 30px;
+    min-width: 84px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #fff;
+  }
+
+  td input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    min-width: 17px;
+    cursor: pointer;
+    accent-color: var(--primary);
+  }
+
+  .num-cell {
+    text-align: center;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .novedad td { background: #fef3c7 !important; color: #78350f; }
+  .nuevo td { background: #fefce8 !important; }
+  .fila-sombreada td { background: #fee2e2 !important; color: #991b1b; }
+
+  /* Excel-style Filter Button */
+  .btn-filtro {
+    background: rgba(255, 255, 255, 0.14);
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    padding: 2px 5px;
+    font-size: 9px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .btn-filtro:hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  .btn-filtro.activo {
+    background: #f59e0b;
+    color: #0f172a;
+    border-color: #f59e0b;
+    font-weight: 800;
+  }
+
+  /* Info Boxes & Dropzones */
+  .inst {
+    background: var(--primary-soft);
+    border: 1px solid #bfdbfe;
+    border-left: 4px solid var(--primary);
+    padding: 11px 14px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    color: #1e3a8a;
+    font-size: 12.5px;
+  }
+
+  .diag {
+    background: var(--warning-soft);
+    border: 1px solid #fde68a;
+    border-left: 4px solid #f59e0b;
+    color: var(--warning-text);
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    font-weight: 600;
+    font-size: 12.5px;
+  }
+
+  .info-filtro {
+    background: var(--primary-soft);
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: #1e40af;
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+
+  .aviso-cruzado {
+    background: var(--warning-soft);
+    border: 1px solid #f59e0b;
+    color: var(--warning-text);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: none;
+    margin-bottom: 12px;
+  }
+
+  .unified-box {
+    background: var(--primary-soft);
+    border: 1px solid #bfdbfe;
+    padding: 14px;
+    border-radius: 10px;
+    margin-top: 8px;
+    color: #1e3a8a;
+  }
+
+  .dropzone {
+    background: var(--surface-soft);
+    border: 2px dashed #94a3b8;
+    border-radius: 12px;
+    padding: 26px 18px;
+    text-align: center;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    margin-bottom: 14px;
+  }
+
+  .dropzone:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  /* Badges, Pills & Stats */
+  .stats-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .stat {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: inline-flex;
+    flex-direction: column;
+    min-width: 112px;
+    transition: all 0.15s ease;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .stat:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  .stat b {
+    font-size: 18px;
+    color: var(--text);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat.activo {
+    outline: 2px solid var(--danger);
+    background: var(--danger-soft);
+    border-color: #fca5a5;
+    color: var(--danger-text);
+  }
+
+  .stat.activo b {
+    color: var(--danger-text);
+  }
+
+  .badge-ok {
+    background: var(--success-soft);
+    color: var(--success-text);
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 11px;
+    display: inline-block;
+  }
+
+  .badge-mal {
+    background: var(--danger-soft);
+    color: var(--danger-text);
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 11px;
+    display: inline-block;
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 11px;
+  }
+
+  .pill-asignado { background: #dbeafe; color: #1e40af; }
+  .pill-finalizado { background: #dcfce7; color: #166534; }
+  .pill-rojo { background: #fee2e2; color: #991b1b; }
+  .pill-transito { background: #fef9c3; color: #854d0e; }
+  .pill-extra { background: #dcfce7; color: #166534; }
+  .pill-retardo { background: #fef3c7; color: #92400e; }
+
+  .ok {
+    background: var(--success-soft);
+    color: var(--success-text);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 11px;
+    display: inline-block;
+  }
+
+  .no {
+    background: var(--danger-soft);
+    color: var(--danger-text);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 11px;
+    display: inline-block;
+  }
+
+  .alerta {
+    font-size: 11px;
+    color: var(--danger-text);
+    font-weight: 700;
+  }
+
+  /* Checklist */
+  .check-list {
+    max-height: 260px;
+    overflow-y: auto;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 6px;
+    background: #fff;
+    margin: 10px 0 12px;
+  }
+
+  .check-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-bottom: 1px solid #f1f5f9;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background 0.12s ease;
+  }
+
+  .check-item:hover {
+    background: #f8fafc;
+  }
+
+  .check-item:last-child {
+    border-bottom: none;
+  }
+
+  .check-item input[type=checkbox],
+  .popup-filtro input[type=checkbox] {
+    width: 17px !important;
+    height: 17px !important;
+    flex: 0 0 17px;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+
+  /* Excel Popup Filter */
+  .popup-filtro {
+    position: fixed;
+    z-index: 9999;
+    background: #fff;
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    width: 270px;
+    padding: 12px;
+    animation: popIn 0.14s ease;
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .popup-filtro label {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 5px 6px;
+    font-size: 12.5px;
+    cursor: pointer;
+    border-radius: 6px;
+  }
+
+  .popup-filtro label:hover {
+    background: #f1f5f9;
+  }
+
+  .popup-btns {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 10px;
+  }
+
+  .popup-btns button {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+    background: #f8fafc;
+  }
+
+  /* Footer & Empty states */
+  .card-footer {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 32px 16px;
+    color: var(--text-muted);
+    font-size: 13px;
+    background: var(--surface-soft);
+    border: 1px dashed var(--border-strong);
+    border-radius: 10px;
+    margin-top: 12px;
+  }
+
+  .muted-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 6px 0;
+  }
+
+  /* Toast */
+  #toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #0f172a;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 12.5px;
+    display: none;
+    z-index: 9999;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    animation: slideUp 0.2s ease;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Modal */
+  #modalBackdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    padding: 16px;
+  }
+
+  #modalBackdrop.open {
+    display: flex;
+    animation: fadeIn 0.15s ease;
+  }
+
+  .modal-box {
+    background: #fff;
+    padding: 0;
+    border-radius: 14px;
+    max-width: 440px;
+    width: 100%;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+  }
+
+  .modal-header {
+    background: #0f172a;
+    color: #fff;
+    padding: 14px 18px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .modal-body {
+    padding: 18px;
+    color: #334155;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .modal-footer {
+    padding: 12px 18px;
+    background: var(--surface-soft);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  /* Responsive tweaks */
+  @media (max-width: 768px) {
+    header { padding: 14px 16px; }
+    .tabs-wrap { padding: 0 10px; margin-top: 10px; }
+    .container { padding: 0 10px 24px; }
+    .card { padding: 14px; }
+    .stat { min-width: calc(50% - 4px); flex: 1 1 auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-brand">
+    <div class="header-logo" aria-hidden="true">⚡</div>
+    <div>
+      <h1>EXTRAS FINAL</h1>
+      <span class="header-sub">Quick Go &bull; Gestión y validación</span>
+    </div>
+  </div>
+</header>
+
+<div class="tabs-wrap">
+  <div class="tabs" role="tablist">
+    <button id="t-cecos" class="on" onclick="showU('cecos')" role="tab">1. CECOS</button>
+    <button id="t-horas" onclick="showU('horas')" role="tab">2. HORAS EXTRAS</button>
+    <button id="t-export" onclick="showU('export')" role="tab">3. EXPORTABLE</button>
+    <button id="t-valid" onclick="showU('valid')" role="tab">4. VALIDACION</button>
+    <button id="t-qg1" onclick="showU('qg1')" role="tab">5. EXPORTABLE QUICK GO</button>
+    <button id="t-qg2" onclick="showU('qg2')" role="tab">6. PEGAR ID</button>
+    <button id="t-qg3" onclick="showU('qg3')" role="tab">7. FILTRAR</button>
+    <button id="t-qg4" onclick="showU('qg4')" role="tab">8. AJUSTES / HORAS EXTRAS</button>
+  </div>
+</div>
+
+<div class="container">
+  <!-- 1. CECOS -->
+  <div id="p-cecos" class="card">
+    <h2>🏢 1. CECOS</h2>
+    <div class="toolbar">
+      <input type="file" id="fileCecos" accept=".xlsx,.xls,.csv" onchange="loadCecosFile(this)" style="display:none">
+      <button class="btn btnSubir" onclick="document.getElementById('fileCecos').click()">⬆️ Subir Excel</button>
+      <button class="btn btnPlantilla" onclick="plantillaCecos()">📄 Plantilla</button>
+      <button class="btn btnExportar" onclick="descargarCecos()">⬇️ Exportar</button>
+      <button class="btn btnGuardar" onclick="guardarCecos(true)">💾 Guardar</button>
+    </div>
+    <div class="search-row">
+      <input id="fCecos" placeholder="🔍 Buscar PDV, CECO o Farmacia..." oninput="renderCecos()">
+    </div>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>FARMACIA1 (PDV)</th>
+            <th>CECO</th>
+            <th>FARMACIA</th>
+            <th>ACCION</th>
+          </tr>
+        </thead>
+        <tbody id="tbCecos"></tbody>
+      </table>
+    </div>
+    <div class="card-footer">
+      <button class="btn btnGuardar" onclick="addCeco()">+ Agregar fila</button>
+      <span id="countCecos" class="muted-note"></span>
+    </div>
+  </div>
+
+  <!-- 2. HORAS EXTRAS -->
+  <div id="p-horas" class="card" style="display:none">
+    <h2>⏱️ 2. HORAS EXTRAS - ÚNICA</h2>
+    <div class="inst">
+      <b>Regla:</b> Trabajadas = (Fin - Inicio) - Colación. Base 7h. Redondeo: 0-20 = 0 | 21-49 = 0.5 | 50-59 = 1. Esta tabla la usa VALIDACIÓN y AJUSTES.
+    </div>
+    <div class="toolbar">
+      <input type="file" id="fileHoras" accept=".xlsx,.xls,.csv" onchange="loadHorasFile(this)" style="display:none">
+      <button class="btn btnSubir" onclick="document.getElementById('fileHoras').click()">⬆️ Subir Excel</button>
+      <button class="btn btnPlantilla" onclick="plantillaHoras()">📄 Plantilla</button>
+      <button class="btn btnExportar" onclick="descargarHoras()">⬇️ Exportar</button>
+      <button class="btn btnGuardar" onclick="guardarHoras(true)">💾 Guardar</button>
+    </div>
+    <div class="search-row">
+      <input id="fHoras" placeholder="🔍 Buscar horario..." oninput="renderHoras()">
+    </div>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>HORARIO</th>
+            <th>COLACION</th>
+            <th>TRABAJADAS</th>
+            <th>TIEMPO EXTRA</th>
+            <th>VALIDACION</th>
+            <th>ACCION</th>
+          </tr>
+        </thead>
+        <tbody id="tbHoras"></tbody>
+      </table>
+    </div>
+    <div class="card-footer">
+      <button class="btn btnGuardar" onclick="addHora()">+ Agregar horario</button>
+      <span id="countHoras" class="muted-note"></span>
+    </div>
+  </div>
+
+  <!-- 3. EXPORTABLE MEDELLIN -->
+  <div id="p-export" class="card" style="display:none">
+    <h2>📥 3. EXPORTABLE Medellín</h2>
+    <div class="dropzone" onclick="document.getElementById('fileExp').click()">
+      <p style="margin:0 0 12px">
+        <b style="font-size:14px">Adjuntar Exportable (.xlsx, .xls, .csv, .tsv)</b><br>
+        <small class="muted-note">Este mismo archivo alimenta VALIDACIÓN (pestaña 4) y QUICK GO (pestaña 5). No lo subas 2 veces.</small>
+      </p>
+      <input type="file" id="fileExp" accept=".xlsx,.xls,.csv,.tsv" onchange="loadExport(this)" style="display:none">
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap" onclick="event.stopPropagation()">
+        <button class="btn btnSubir" onclick="document.getElementById('fileExp').click()">⬆️ Adjuntar Exportable</button>
+        <button class="btn btnBorrar" onclick="eliminarExport()">🗑️ Limpiar</button>
+      </div>
+    </div>
+    <p id="msgExport" style="font-weight:700;color:#166534;margin:8px 0 4px"></p>
+    <p id="msgFechaExp" class="muted-note"></p>
+    <p class="muted-note">Si es ServiceReport (Quick Go), también se cargará automáticamente en la pestaña 5.</p>
+  </div>
+
+  <!-- 4. VALIDACION -->
+  <div id="p-valid" class="card" style="display:none">
+    <h2>✅ 4. VALIDACIÓN</h2>
+    <div class="inst">
+      <b>Fórmulas:</b> AM = AL - Descuento | U = AM + S (si aprobado). Llegada HH:MM. Exporta 3 hojas: VALIDACIÓN, ADICIONALES, EXPORTABLE FILTRADO.
+    </div>
+    <div class="toolbar">
+      <input type="file" id="fileValid" accept=".xlsx,.xls,.csv" onchange="loadValidFile(this)" style="display:none">
+      <button class="btn btnSubir" onclick="document.getElementById('fileValid').click()">⬆️ Subir Base Validación</button>
+      <button class="btn btnPlantilla" onclick="plantillaValid()">📄 Plantilla</button>
+      <button class="btn btnExportar" onclick="exportarSoloExtras()">⬇️ Exportar Excel (3 Hojas)</button>
+      <button class="btn btnGuardar" onclick="guardarValid(true)">💾 Guardar</button>
+      <button class="btn btnBorrar" onclick="borrarValid()">🗑️ Borrar Todo</button>
+    </div>
+    <div class="diag" id="diagValid">Sube Exportable en pestaña 3.</div>
+    <div class="search-row">
+      <input id="fFechaValid" type="date" onchange="renderValid()">
+      <input id="fValid" placeholder="🔍 Buscar cédula, nombre o PDV..." oninput="renderValid()">
+      <select id="fSoloExtras" onchange="renderValid()">
+        <option value="">Ver TODOS</option>
+        <option value="SI">Solo con S mayor 0</option>
+        <option value="APROBADO">Solo APROBADOS</option>
+        <option value="NOVEDAD">Solo NOVEDAD</option>
+      </select>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>FECHA</th>
+            <th>CIUDAD</th>
+            <th>PDV</th>
+            <th>CEDULA</th>
+            <th>NOMBRE</th>
+            <th>HORARIO / NOVEDAD</th>
+            <th>P ULTIMO</th>
+            <th>Q PRIMER</th>
+            <th>R CANT</th>
+            <th>S DESPUES</th>
+            <th>AL HORARIO</th>
+            <th>O LLEGADA</th>
+            <th>DESCUENTO</th>
+            <th>AN TOTAL</th>
+            <th>TIPO</th>
+            <th>ALERTA</th>
+            <th>APROBADO</th>
+            <th>ACCION</th>
+          </tr>
+        </thead>
+        <tbody id="tbValid"></tbody>
+      </table>
+    </div>
+    <div class="card-footer">
+      <span id="resumenValid" style="font-size:12.5px;color:#334155"></span>
+      <button class="btn btnGuardar" onclick="addValidAbajo()">+ Agregar registro</button>
+    </div>
+  </div>
+
+  <!-- 5. EXPORTABLE QUICK GO -->
+  <div id="p-qg1" class="card" style="display:none">
+    <h2>🚀 5. EXPORTABLE QUICK GO</h2>
+    <div id="dropZoneQG" class="dropzone">
+      <b style="font-size:14px">Arrastra aquí el último servicereport</b><br>
+      <small class="muted-note">O clic aquí, o copia el archivo y pégalo con Ctrl + V</small><br>
+      <small id="ultimoArchivo" style="color:var(--primary);font-weight:600"></small>
+    </div>
+    <div class="toolbar">
+      <button class="btn btn-green" onclick="document.getElementById('fileInput').click()">⬆️ Adjuntar Exportable</button>
+      <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" onchange="cargarArchivoQG(event)" style="display:none">
+      <button class="btn btn-red" onclick="borrarTodoQG()">🗑️ Borrar todo</button>
+      <button class="btn btn-green" onclick="exportarExcelQG(datosQG,'exportable')">⬇️ Exportar Excel</button>
+      <input type="text" id="buscador" placeholder="🔍 Buscar..." oninput="renderQG()">
+    </div>
+    <div class="stats-grid">
+      <span class="stat" id="statTotal1" onclick="filtrarBotonAsistenciaQG(1,'todos')"><b id="total">0</b>Total</span>
+      <span class="stat"><b id="mostrados">0</b>Mostrados</span>
+      <span class="stat"><b id="archivo" style="font-size:13px;word-break:break-all">Sin archivo</b>Archivo</span>
+      <span class="stat" id="statDup" onclick="toggleDupQG(1)"><b id="dupInfo">0</b>Duplicados</span>
+      <span class="stat" id="statAsig1" onclick="filtrarBotonAsistenciaQG(1,'asignado')"><b id="asig1">0</b>Asignado</span>
+      <span class="stat" id="statFin1" onclick="filtrarBotonAsistenciaQG(1,'finalizado')"><b id="fin1">0</b>Finalizado</span>
+      <span class="stat" id="statEsp1" onclick="filtrarBotonAsistenciaQG(1,'espera_relanzado')"><b id="esp1">0</b>En Espera + Relanzado</span>
+      <span class="stat" id="statTra1" onclick="filtrarBotonAsistenciaQG(1,'transito')"><b id="tra1">0</b>En Tránsito</span>
+    </div>
+    <p class="muted-note">Dale al embudito (▼) en los encabezados para filtrar como en Excel. Col 13 = GANANCIAS.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr id="head1"></tr></thead>
+        <tbody id="tabla"></tbody>
+      </table>
+    </div>
+    <div id="vacio" class="empty-state">Sube el exportable para ver todos los datos</div>
+  </div>
+
+  <!-- 6. PEGAR ID -->
+  <div id="p-qg2" class="card" style="display:none">
+    <h2>📋 6. PEGAR ID</h2>
+    <div class="toolbar">
+      <button class="btn btn-blue" onclick="document.getElementById('fileInput2').click()">⬆️ Adjuntar lista</button>
+      <input type="file" id="fileInput2" accept=".xlsx,.xls,.csv,.txt" onchange="cargarListaQG(event)" style="display:none">
+      <button class="btn btn-orange" onclick="guardarIDsQG()">💾 Guardar ID</button>
+      <button class="btn btn-gray" onclick="limpiarListaQG()">🗑️ Borrar lista</button>
+      <button class="btn btn-green" onclick="exportarExcelQG(datosPegadosQG,'pegar_id')">⬇️ Exportar Excel</button>
+    </div>
+    <label for="listaPegada" style="display:block;font-weight:700;margin-bottom:6px;font-size:12.5px">Pegar ID, uno por línea:</label>
+    <textarea id="listaPegada" placeholder="17194776&#10;17202295" oninput="actualizarListaPegadaQG()" rows="4"></textarea>
+    <p id="infoLista" class="muted-note" style="font-weight:600">Lista: 0 | Guardados: 0</p>
+    <div class="stats-grid">
+      <span class="stat" id="statTotal2" onclick="filtrarBotonAsistenciaQG(2,'todos')"><b id="total2">0</b>Total</span>
+      <span class="stat" id="statDup2" onclick="toggleDupQG(2)"><b id="dupInfo2">0</b>Duplicados</span>
+      <span class="stat" id="statAsig2" onclick="filtrarBotonAsistenciaQG(2,'asignado')"><b id="asig2">0</b>Asignado</span>
+      <span class="stat" id="statFin2" onclick="filtrarBotonAsistenciaQG(2,'finalizado')"><b id="fin2">0</b>Finalizado</span>
+      <span class="stat" id="statEsp2" onclick="filtrarBotonAsistenciaQG(2,'espera_relanzado')"><b id="esp2">0</b>En Espera</span>
+      <span class="stat" id="statTra2" onclick="filtrarBotonAsistenciaQG(2,'transito')"><b id="tra2">0</b>En Tránsito</span>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr id="head2"></tr></thead>
+        <tbody id="tablaPegados"></tbody>
+      </table>
+    </div>
+    <div id="vacio2" class="empty-state">Pega los ID arriba para ver el resultado</div>
+  </div>
+
+  <!-- 7. FILTRAR -->
+  <div id="p-qg3" class="card" style="display:none">
+    <h2>🔎 7. FILTRAR por Fecha y Usuario</h2>
+    <p class="muted-note" style="margin-bottom:12px">Este filtro es el que va a usar AJUSTES si chuleas la opción en la pestaña 8.</p>
+    <div class="toolbar">
+      <button class="btn btn-gray" onclick="seleccionarTodosUsuariosQG()">☑️ Seleccionar todos</button>
+      <button class="btn btn-gray" onclick="limpiarUsuariosQG()">Quitar selección</button>
+      <button class="btn btn-blue" onclick="aplicarFiltroQG()">Filtrar</button>
+      <button class="btn btn-gray" onclick="limpiarFiltroQG()">Ver todos</button>
+      <button class="btn btn-orange" onclick="guardarFiltroQG()">💾 Guardar Filtro</button>
+      <button class="btn btn-green" onclick="exportarExcelQG(datosFiltradosQG,'filtrar')">⬇️ Exportar Excel</button>
+      <span id="cuantosUsuarios">0 seleccionados</span>
+    </div>
+    <div class="toolbar">
+      <label for="fechaDesde"><b>Fecha desde:</b></label>
+      <input type="date" id="fechaDesde" onchange="actualizarConteosUsuariosQG()">
+      <label for="fechaHasta"><b>Fecha hasta:</b></label>
+      <input type="date" id="fechaHasta" onchange="actualizarConteosUsuariosQG()">
+      <small class="muted-note">Si es solo hoy, pon el mismo día en las dos.</small>
+    </div>
+    <div class="stats-grid">
+      <span class="stat" id="statTotal3" onclick="filtrarBotonAsistenciaQG(3,'todos')"><b id="total3">0</b>Total</span>
+      <span class="stat" id="statDup3" onclick="toggleDupQG(3)"><b id="dupInfo3">0</b>Duplicados</span>
+      <span class="stat" id="statAsig3" onclick="filtrarBotonAsistenciaQG(3,'asignado')"><b id="asig3">0</b>Asignado</span>
+      <span class="stat" id="statFin3" onclick="filtrarBotonAsistenciaQG(3,'finalizado')"><b id="fin3">0</b>Finalizado</span>
+      <span class="stat" id="statEsp3" onclick="filtrarBotonAsistenciaQG(3,'espera_relanzado')"><b id="esp3">0</b>En Espera</span>
+      <span class="stat" id="statTra3" onclick="filtrarBotonAsistenciaQG(3,'transito')"><b id="tra3">0</b>En Tránsito</span>
+    </div>
+    <label for="buscarUsuario" style="display:block;font-weight:700;margin-bottom:6px;font-size:12.5px">Usuario que lo montó (Celda 22):</label>
+    <input type="text" id="buscarUsuario" placeholder="🔍 Buscar usuario... Ej: CAFAM NACIONALES" oninput="filtrarUsuariosQG()">
+    <div id="listaUsuarios" class="check-list">
+      <p class="muted-note" style="padding:8px">Primero sube el exportable</p>
+    </div>
+    <p id="infoFiltro" class="info-filtro">Sin filtro | Filtro guardado: ninguno</p>
+    <div class="scroll">
+      <table>
+        <thead><tr id="head3"></tr></thead>
+        <tbody id="tablaFiltro"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 8. AJUSTES / HORAS EXTRAS -->
+  <div id="p-qg4" class="card" style="display:none">
+    <h2>🧮 8. AJUSTES / HORAS EXTRAS</h2>
+    <p class="muted-note" style="margin-bottom:12px">
+      <b>RETARDO</b> = Columna O de la Malla (LLEGADA TARDE). Si llega tarde, se descuenta de HORAS A PAGAR. En pantalla ves GANANCIAS. En Excel sale MOTIVO + PAGO A QUICKER + VALOR AJUSTE.
+    </p>
+    <div class="aviso-cruzado" id="avisoCruzado"></div>
+    <div class="info-filtro" id="infoFiltroAjustes">Sin filtro de pestaña 7 - usando toda la Malla.</div>
+    <div class="toolbar">
+      <label style="display:flex;gap:8px;align-items:center;font-weight:700;cursor:pointer">
+        <input type="checkbox" id="usarFiltroAjustes" checked onchange="renderAjustesQG()" style="width:18px;height:18px">
+        Usar filtro de pestaña 7 (Fecha + Usuario)
+      </label>
+    </div>
+    <div class="unified-box">
+      <b>Ya unificado:</b> La pestaña 8 usa automáticamente la Tabla de Horas Extras de la pestaña 2 y la Malla de la pestaña 4. No tienes que subir nada aquí.
+      <div class="toolbar" style="margin-top:12px;margin-bottom:0">
+        <label for="turnoNormal"><b>Turno Normal:</b></label>
+        <select id="turnoNormal" onchange="renderAjustesQG()">
+          <option value="8">8 horas</option>
+          <option value="10">10 horas</option>
+          <option value="12">12 horas</option>
+        </select>
+        <button class="btn btn-green" onclick="exportarAjustesQG()">⬇️ Exportar Ajustes por Cédula</button>
+      </div>
+    </div>
+    <div class="stats-grid">
+      <span class="stat"><b id="totalAjustes">0</b>Cruzados</span>
+      <span class="stat"><b id="totalHorasExtras">0</b>Total Horas A Pagar</span>
+      <span class="stat"><b id="sinSalida">0</b>Sin Hora Salida / Novedad</span>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>CEDULA</th>
+            <th>NOMBRE</th>
+            <th>FECHA</th>
+            <th>ID</th>
+            <th>CLIENTE / USUARIO</th>
+            <th>HORA INGRESO</th>
+            <th>HORA SALIDA</th>
+            <th>HORARIO MALLA</th>
+            <th>TURNO</th>
+            <th>RETARDO</th>
+            <th>HORAS A PAGAR</th>
+            <th>GANANCIAS</th>
+            <th>VALOR AJUSTE</th>
+          </tr>
+        </thead>
+        <tbody id="tablaAjustes"></tbody>
+      </table>
+    </div>
+    <div id="vacio4" class="empty-state">Sube el Exportable de hoy en la pestaña 5, pon el Filtro en pestaña 7 y la Malla aquí para ver solo lo cruzado</div>
+  </div>
+</div>
+
+<!-- Modal de confirmación -->
+<div id="modalBackdrop">
+  <div class="modal-box">
+    <div class="modal-header" id="modalTitle">Confirmar</div>
+    <div class="modal-body" id="modalMessage"></div>
+    <div class="modal-footer">
+      <button class="btn btn-gray" id="modalCancel">Cancelar</button>
+      <button class="btn btnGuardar" id="modalOk">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast y Popup de filtros Excel -->
+<div id="toast"></div>
+<div id="popupExcel"></div>
+
+<script>
+/* ===== PARTE 1 - MEDELLIN ===== */
+var DEFAULT_CECOS=[{f1:"BELLO",ceco:2802,farm:"Drog. Cafam Bello Exi."}];
+var DEFAULT_HORAS=[{horario:"08:00 A 15:30",colacion:60,extra:0},{horario:"08:00 A 18:00",colacion:60,extra:2},{horario:"09:00 A 17:00",colacion:60,extra:0},{horario:"09:00 A 18:00",colacion:60,extra:1},{horario:"09:00 A 19:00",colacion:60,extra:2},{horario:"09:00 A 20:00",colacion:60,extra:3},{horario:"09:30 A 19:00",colacion:60,extra:1.5},{horario:"09:30 A 20:00",colacion:60,extra:2.5},{horario:"10:00 A 18:00",colacion:60,extra:0},{horario:"10:00 A 19:00",colacion:60,extra:1},{horario:"10:00 A 19:30",colacion:60,extra:1.5},{horario:"10:00 A 20:00",colacion:60,extra:2},{horario:"10:00 A 20:30",colacion:60,extra:2.5},{horario:"10:00 A 21:00",colacion:60,extra:3},{horario:"10:30 A 20:00",colacion:60,extra:1.5},{horario:"10:30 A 20:30",colacion:60,extra:2},{horario:"11:00 A 18:00",colacion:60,extra:0},{horario:"11:00 A 19:00",colacion:60,extra:0},{horario:"11:00 A 20:00",colacion:60,extra:1},{horario:"11:00 A 20:30",colacion:60,extra:1.5},{horario:"11:00 A 21:00",colacion:60,extra:2},{horario:"11:30 A 21:30",colacion:60,extra:2},{horario:"13:00 A 22:00",colacion:60,extra:1},{horario:"13:30 A 20:30",colacion:60,extra:0},{horario:"15:00 A 23:00",colacion:60,extra:1},{horario:"17:00 A 01:00",colacion:0,extra:1},{horario:"06:00 A 13:00",colacion:0,extra:0},{horario:"08:00 A 15:00",colacion:0,extra:0}];
+var cecos=JSON.parse(JSON.stringify(DEFAULT_CECOS));
+var horasEx=JSON.parse(JSON.stringify(DEFAULT_HORAS));
+var cafam=[];
+var valid=[
+  {fecha:"2026-12-12",ciudad:"MEDELLIN",pdv:"BELLO",cedula:"1152212174",nombre:"GABRIEL ALEJANDRO AVENDAÑO GONZALEZ",celular:"3041271003",placa:"OYE82G",horario:"10:30 A 20:00",proyecto:"CAFAM",relevo:"",asistencia:"OK",idquick:"",estado:"",obsBase:"",llegadaTarde:"11:00",nuevo:false,aprobado:false},
+  {fecha:"2026-12-12",ciudad:"CALI",pdv:"GUADALUPE",cedula:"1080187001",nombre:"DIEGO HERNAN PATINO CAMACHO",celular:"3238818357",placa:"ZRO37G",horario:"10:00 A 20:30",proyecto:"QUICK GO",relevo:"COLABORATIVO",asistencia:"OK",idquick:"17178799",estado:"",obsBase:"NUEVO MODELO COLABORATIVO SE RETIRA A LAS 13:30",llegadaTarde:"16:30",nuevo:false,aprobado:false}
+];
+var exportRaw=null;
+
+function showU(id){
+  var map={cecos:'p-cecos',horas:'p-horas',export:'p-export',valid:'p-valid',qg1:'p-qg1',qg2:'p-qg2',qg3:'p-qg3',qg4:'p-qg4'};
+  ['cecos','horas','export','valid','qg1','qg2','qg3','qg4'].forEach(function(k){
+    document.getElementById(map[k]).style.display=(k===id?'block':'none');
+    document.getElementById('t-'+k).className=(k===id?'on':'');
+  });
+  if(id==='cecos')renderCecos();
+  if(id==='horas')renderHoras();
+  if(id==='valid')renderValid();
+  if(id==='qg1')renderQG();
+  if(id==='qg2')renderPegadosQG();
+  if(id==='qg3')renderFiltroQG();
+  if(id==='qg4')renderAjustesQG();
+}
+
+function askConfirm(msg){
+  return new Promise(function(res){
+    var bd=document.getElementById('modalBackdrop');
+    document.getElementById('modalMessage').textContent=msg;
+    bd.classList.add('open');
+    var ok=document.getElementById('modalOk'), ca=document.getElementById('modalCancel');
+    function done(v){
+      bd.classList.remove('open');
+      ok.onclick=null;
+      ca.onclick=null;
+      res(v);
+    }
+    ok.onclick=function(){ done(true); };
+    ca.onclick=function(){ done(false); };
+  });
+}
+
+function toast(msg){
+  var el=document.getElementById('toast');
+  el.textContent=msg;
+  el.style.display='block';
+  clearTimeout(window._toastTimer);
+  window._toastTimer=setTimeout(function(){ el.style.display='none'; },2600);
+}
+
+function guardarCecos(n){ try{ localStorage.setItem('EXTRAS_FINAL_CECOS',JSON.stringify(cecos)); if(n)toast('CECOS guardados'); }catch(e){} }
+function guardarHoras(n){ try{ localStorage.setItem('EXTRAS_FINAL_HORAS',JSON.stringify(horasEx)); if(n)toast('Horarios guardados'); }catch(e){} }
+function guardarValid(n){ try{ localStorage.setItem('EXTRAS_FINAL_VALID',JSON.stringify(valid)); if(n)toast('Validación guardada'); }catch(e){} }
+
+async function borrarValid(){
+  var ok=await askConfirm('¿Deseas eliminar todos los registros de VALIDACIÓN?');
+  if(!ok)return;
+  localStorage.removeItem('EXTRAS_FINAL_VALID');
+  valid=[];
+  renderValid();
+  toast('Validación borrada');
+}
+
+function cargarTodo(){
+  try{
+    var c=localStorage.getItem('EXTRAS_FINAL_CECOS');
+    if(c){ var o=JSON.parse(c); if(o&&o.length)cecos=o; }
+    var h=localStorage.getItem('EXTRAS_FINAL_HORAS');
+    if(h){ var o2=JSON.parse(h); if(o2&&o2.length)horasEx=o2; }
+    var v=localStorage.getItem('EXTRAS_FINAL_VALID');
+    if(v){ var o3=JSON.parse(v); if(o3) valid=o3.map(function(r){ r.aprobado=!!r.aprobado; return r; }); }
+  }catch(e){}
+}
+cargarTodo();
+
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function parseNum(v){ if(v==null||v==='')return 0; var n=Number(String(v).trim().replace(',','.')); return isNaN(n)?0:n; }
+function normCed(s){ return String(s||'').trim().replace(/\s+/g,'').replace(/^0+/,''); }
+function normTxt(s){ return String(s||'').toLowerCase().trim().replace(/_/g,' ').replace(/\s+/g,' '); }
+
+function toMin(t){
+  if(t==null||t==='')return null;
+  if(t instanceof Date)return t.getHours()*60+t.getMinutes();
+  if(typeof t==='number'&&t<=1)return Math.round(t*1440);
+  var s=String(t);
+  var m=s.match(/(\d{1,2}):(\d{2})/);
+  if(!m)return null;
+  return parseInt(m[1],10)*60+parseInt(m[2],10);
+}
+
+function fmtFecha(v){
+  if(!v)return '';
+  if(v instanceof Date){ return v.getFullYear()+'-'+String(v.getMonth()+1).padStart(2,'0')+'-'+String(v.getDate()).padStart(2,'0'); }
+  var s=String(v).trim();
+  var m=s.match(/(\d{4})-(\d{2})-(\d{2})/);
+  if(m)return m[0];
+  m=s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if(m)return m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');
+  if(!isNaN(Number(v))&&Number(v)>40000){
+    var d=new Date(Math.round((Number(v)-25569)*86400*1000));
+    return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0');
+  }
+  return s.slice(0,10);
+}
+
+function fmtHora(v){
+  if(v==null||v==='')return '';
+  if(v instanceof Date){ return String(v.getHours()).padStart(2,'0')+':'+String(v.getMinutes()).padStart(2,'0')+':00'; }
+  if(typeof v==='number'&&v<=1){
+    var mm=Math.round(v*1440);
+    return String(Math.floor(mm/60)).padStart(2,'0')+':'+String(mm%60).padStart(2,'0')+':00';
+  }
+  var s=String(v);
+  var m=s.match(/(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+  if(m)return m[1].padStart(2,'0')+':'+m[2]+':'+(m[3]||'00');
+  return s;
+}
+
+function limpiarHoraLlegada(v){
+  if(v==null||v==='')return '';
+  if(v instanceof Date){ return String(v.getHours()).padStart(2,'0')+':'+String(v.getMinutes()).padStart(2,'0'); }
+  if(typeof v==='number'){
+    if(v<=1){
+      var mm=Math.round(v*1440);
+      return String(Math.floor(mm/60)).padStart(2,'0')+':'+String(mm%60).padStart(2,'0');
+    }
+    return String(v);
+  }
+  var s=String(v).trim();
+  var m=s.match(/(\d{1,2}):(\d{2})/);
+  if(m)return m[1].padStart(2,'0')+':'+m[2];
+  return s;
+}
+
+function readFile(f,cb){
+  var r=new FileReader();
+  r.onload=function(e){
+    var wb=XLSX.read(new Uint8Array(e.target.result),{type:'array',cellDates:true});
+    cb(wb);
+  };
+  r.readAsArrayBuffer(f);
+}
+
+function sheetRows(wb,n){
+  var ws=wb.Sheets[n];
+  if(!ws)return [];
+  return XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:''});
+}
+
+function findIdx(hdr,names){
+  var h=hdr.map(normTxt);
+  for(var k=0;k<names.length;k++){
+    var ii=h.indexOf(normTxt(names[k]));
+    if(ii>=0)return ii;
+  }
+  return -1;
+}
+
+function findIdxContains(hdr,words){
+  var h=hdr.map(normTxt);
+  for(var i=0;i<h.length;i++){
+    var ok=true;
+    for(var j=0;j<words.length;j++){ if(h[i].indexOf(words[j])<0) ok=false; }
+    if(ok) return i;
+  }
+  return -1;
+}
+
+function parseTSVText(t){
+  return t.split(/\r?\n/).filter(function(l){ return l.trim()!==''; }).map(function(l){ return l.split('\t'); });
+}
+
+function parseHorarioRangoMed(h){
+  var s=String(h||'');
+  var ms=s.match(/(\d{1,2}):(\d{2})/g);
+  if(!ms||ms.length<2)return null;
+  return {ini:toMin(ms[0]),fin:toMin(ms[1])};
+}
+
+function aproxMediaHora(d){
+  if(d<21)return 0;
+  var hh=Math.floor(d/60);
+  var rr=d%60;
+  return hh+(rr>=50?1:rr>=21?0.5:0);
+}
+
+function horasTrabajadasDe(horario,colacion){
+  var r=parseHorarioRangoMed(horario);
+  if(!r)return null;
+  var fin=r.fin<r.ini?r.fin+1440:r.fin;
+  var dur=(fin-r.ini)/60;
+  return Number((dur-(parseNum(colacion)||0)/60).toFixed(2));
+}
+
+function extraEsperadoPorHoras(horario,colacion){
+  var ht=horasTrabajadasDe(horario,colacion);
+  if(ht===null)return null;
+  var diff=Math.round((ht-7)*60);
+  if(diff<21)return 0;
+  return aproxMediaHora(diff);
+}
+
+function validacionHoras(r){
+  var ht=horasTrabajadasDe(r.horario,r.colacion);
+  if(ht===null)return {txt:'Completa HORARIO',ok:false,ht:''};
+  var esp=extraEsperadoPorHoras(r.horario,r.colacion);
+  var este=parseNum(r.extra);
+  if(este!==esp){ return {txt:'DETENTE - Trabajo '+ht+' h, debe ser '+esp+' (no '+este+')',ok:false,ht:ht,esp:esp}; }
+  return {txt:'OK - Trabajo '+ht+' h, extra '+esp,ok:true,ht:ht,esp:esp};
+}
+
+function loadCecosFile(input){
+  var f=input.files[0]; if(!f)return;
+  readFile(f,function(wb){
+    var rows=sheetRows(wb,wb.SheetNames[0]);
+    cecos=[];
+    rows.slice(1).forEach(function(p){
+      if(!p[0]&&!p[1])return;
+      cecos.push({f1:p[0]==null?'':p[0],ceco:p[1]==null?'':p[1],farm:p[2]==null?'':p[2]});
+    });
+    renderCecos(); renderValid(); guardarCecos();
+    toast('CECOS cargados: '+cecos.length);
+  });
+  input.value='';
+}
+
+function loadHorasFile(input){
+  var f=input.files[0]; if(!f)return;
+  readFile(f,function(wb){
+    var rows=sheetRows(wb,wb.SheetNames[0]);
+    if(!rows.length)return;
+    var col1EsExtra=String(rows[0][1]||'').toLowerCase().indexOf('extra')>=0;
+    horasEx=[];
+    rows.slice(1).forEach(function(p){
+      if(!p[0])return;
+      if(col1EsExtra){ horasEx.push({horario:p[0],colacion:60,extra:p[1]==null?'':p[1]}); }
+      else { horasEx.push({horario:p[0],colacion:p[1]===''?60:p[1],extra:p[2]===''?p[1]:p[2]}); }
+    });
+    renderHoras(); renderValid(); guardarHoras();
+    toast('Horarios cargados: '+horasEx.length);
+  });
+  input.value='';
+}
+
+function loadValidFile(input){
+  var f=input.files[0]; if(!f)return;
+  readFile(f,function(wb){
+    var rows=sheetRows(wb,wb.SheetNames[0]);
+    if(!rows.length)return;
+    var hdr=rows[0].map(function(h){ return String(h||'').toLowerCase(); });
+    function col(palabras){
+      for(var i=0;i<hdr.length;i++){
+        var ok=true;
+        for(var j=0;j<palabras.length;j++){ if(hdr[i].indexOf(palabras[j])<0) ok=false; }
+        if(ok) return i;
+      }
+      return -1;
+    }
+    var iF=col(['fecha']), iC=col(['ciudad']), iP=col(['pdv']), iCe=col(['cedula']), iN=col(['nombre']),
+        iCel=col(['celular']), iPl=col(['placa']), iH=col(['horario']), iPro=col(['proyecto']),
+        iRel=col(['relevo']), iAsi=col(['asistencia']), iId=col(['id']), iEst=col(['estado']),
+        iObs=col(['observ']), iLleg=col(['llegada']);
+    valid=[];
+    rows.slice(1).forEach(function(p){
+      if(!p[iCe]&&!p[iN])return;
+      valid.push({
+        fecha:fmtFecha(iF>=0?p[iF]:''),ciudad:iC>=0?p[iC]||'':'',pdv:iP>=0?p[iP]||'':'',
+        cedula:iCe>=0?p[iCe]||'':'',nombre:iN>=0?p[iN]||'':'',celular:iCel>=0?p[iCel]||'':'',
+        placa:iPl>=0?p[iPl]||'':'',horario:iH>=0?p[iH]||'':'',proyecto:iPro>=0?p[iPro]||'CAFAM':'CAFAM',
+        relevo:iRel>=0?p[iRel]||'':'',asistencia:iAsi>=0?p[iAsi]||'OK':'OK',
+        idquick:iId>=0?String(p[iId]||'').trim():'',estado:iEst>=0?String(p[iEst]||''):'',
+        obsBase:iObs>=0?String(p[iObs]||''):'',llegadaTarde:limpiarHoraLlegada(iLleg>=0?p[iLleg]:''),
+        nuevo:false,aprobado:false
+      });
+    });
+    renderValid(); guardarValid();
+    toast('Base cargada: '+valid.length);
+  });
+  input.value='';
+}
+
+function processExportRows(rows){
+  exportRaw=rows;
+  var hdr=rows[0]||[];
+  var iCed=findIdx(hdr,['cedula_mensajero','cedula']);
+  if(iCed<0)iCed=findIdxContains(hdr,['cedula']);
+  var iFec=findIdx(hdr,['fecha_cierre']);
+  if(iFec<0)iFec=findIdxContains(hdr,['fecha']);
+  var iHor=findIdx(hdr,['hora_cierre_registrada','hora_cierre']);
+  if(iHor<0)iHor=findIdxContains(hdr,['hora','cierre']);
+  var iEst=findIdx(hdr,['estado']);
+  if(iCed<0||iFec<0||iHor<0){
+    document.getElementById('msgExport').innerHTML='No se encontraron CEDULA / FECHA_CIERRE / HORA_CIERRE';
+    return false;
+  }
+  cafam=[];
+  rows.slice(1).forEach(function(p){
+    if(iEst>=0&&p[iEst]!=null&&p[iEst]!==''&&String(p[iEst]).trim().toUpperCase()!=='ENTREGADO'){ return; }
+    var h=fmtHora(p[iHor]);
+    if(toMin(h)===null)return;
+    cafam.push({horaCierre:h,cedula:normCed(p[iCed]),fecha:fmtFecha(p[iFec])});
+  });
+  return true;
+}
+
+function loadExport(input){
+  var f=input.files[0]; if(!f)return;
+  var name=(f.name||'').toLowerCase();
+  if(name.indexOf('.xls')>=0||name.indexOf('.tsv')>=0||name.indexOf('.csv')>=0){
+    var r=new FileReader();
+    r.onload=function(e){
+      var rows=parseTSVText(e.target.result);
+      if(processExportRows(rows))finishExport();
+    };
+    r.readAsText(f,'ISO-8859-1');
+    input.value='';
+    return;
+  }
+  readFile(f,function(wb){
+    var rows=sheetRows(wb,wb.SheetNames[0]);
+    if(processExportRows(rows))finishExport();
+  });
+  input.value='';
+}
+
+function finishExport(){
+  document.getElementById('msgExport').innerHTML='Exportable cargado: '+cafam.length+' pedidos ENTREGADO';
+  var fechas=[];
+  cafam.forEach(function(x){ if(x.fecha&&fechas.indexOf(x.fecha)<0) fechas.push(x.fecha); });
+  fechas.sort();
+  document.getElementById('msgFechaExp').textContent='Fechas: '+fechas.join(', ');
+  renderValid();
+  toast('Exportable cargado ('+cafam.length+')');
+}
+
+function eliminarExport(){
+  cafam=[]; exportRaw=null;
+  document.getElementById('msgExport').textContent='Exportable eliminado.';
+  document.getElementById('msgFechaExp').textContent='';
+  renderValid();
+}
+
+function renderCecos(){
+  var f=(document.getElementById('fCecos').value||'').toLowerCase();
+  var tb=document.getElementById('tbCecos');
+  tb.innerHTML='';
+  var vis=0;
+  cecos.forEach(function(r,i){
+    if(f&&!(String(r.f1).toLowerCase().indexOf(f)>=0||String(r.ceco).toLowerCase().indexOf(f)>=0||String(r.farm).toLowerCase().indexOf(f)>=0)){ return; }
+    vis++;
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td><input value="'+esc(r.f1)+'" onchange="cecos['+i+'].f1=this.value;renderValid();guardarCecos()"></td><td><input value="'+esc(r.ceco)+'" onchange="cecos['+i+'].ceco=this.value;renderValid();guardarCecos()"></td><td><input value="'+esc(r.farm)+'" onchange="cecos['+i+'].farm=this.value;renderValid();guardarCecos()"></td><td><button class="btn-del-row" onclick="cecos.splice('+i+',1);renderCecos();renderValid();guardarCecos()">X</button></td>';
+    tb.appendChild(tr);
+  });
+  document.getElementById('countCecos').textContent=vis+' de '+cecos.length;
+}
+
+function addCeco(){ cecos.push({f1:'NUEVO',ceco:'',farm:''}); renderCecos(); guardarCecos(); }
+
+function renderHoras(){
+  var f=(document.getElementById('fHoras').value||'').toLowerCase();
+  var tb=document.getElementById('tbHoras');
+  tb.innerHTML='';
+  var vis=0;
+  horasEx.forEach(function(r,i){
+    if(f&&String(r.horario).toLowerCase().indexOf(f)<0)return;
+    vis++;
+    var v=validacionHoras(r);
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td><input value="'+esc(r.horario)+'" onchange="horasEx['+i+'].horario=this.value;renderHoras();renderValid();guardarHoras()"></td><td><input value="'+esc(r.colacion)+'" onchange="horasEx['+i+'].colacion=this.value;renderHoras();renderValid();guardarHoras()"></td><td class="num-cell">'+esc(v.ht)+'</td><td><input value="'+esc(r.extra)+'" onchange="horasEx['+i+'].extra=this.value;renderHoras();renderValid();guardarHoras()"></td><td><span class="'+(v.ok?'badge-ok':'badge-mal')+'">'+esc(v.txt)+'</span></td><td><button class="btn-del-row" onclick="horasEx.splice('+i+',1);renderHoras();renderValid();guardarHoras()">X</button></td>';
+    tb.appendChild(tr);
+  });
+  document.getElementById('countHoras').textContent=vis+' de '+horasEx.length;
+}
+
+function addHora(){ horasEx.push({horario:'09:00 A 20:00',colacion:60,extra:2}); renderHoras(); guardarHoras(); }
+
+function esNovedad(r){
+  var h=String(r.horario||'').toUpperCase();
+  return h.indexOf('DESCANSO')>=0||h.indexOf('INCAPACIDAD')>=0||h.indexOf('PERMISO')>=0||h.indexOf('LICENCIA')>=0||h.indexOf('VACACION')>=0||h.indexOf('CALAMIDAD')>=0||h.indexOf('SUSPENSION')>=0||h.indexOf('RESTRICCION')>=0||h.indexOf('DISPONIBLE')>=0;
+}
+
+function nombreNovedad(r){
+  var h=String(r.horario||'').toUpperCase().trim();
+  if(h.indexOf('DESCANSO')>=0)return 'DESCANSO';
+  if(h.indexOf('INCAPACIDAD')>=0)return 'INCAPACIDAD';
+  if(h.indexOf('PERMISO')>=0)return 'PERMISO';
+  if(h.indexOf('LICENCIA')>=0)return 'LICENCIA';
+  if(h.indexOf('VACACION')>=0)return 'VACACIONES';
+  if(h.indexOf('RESTRICCION')>=0)return 'RESTRICCIONES';
+  if(h.indexOf('DISPONIBLE')>=0)return 'DISPONIBLE';
+  return h;
+}
+
+function calcExtraDespues(r,ultimoMin){
+  var partes=String(r.horario||'').split(/a/i);
+  var fin=partes[1]?toMin(partes[1]):null;
+  var inicio=partes[0]?toMin(partes[0]):null;
+  if(fin===null||ultimoMin===null)return '';
+  var fa=fin;
+  if(inicio!==null&&fa<inicio)fa+=1440;
+  var u=ultimoMin;
+  if(inicio!==null&&u<inicio)u+=1440;
+  if(u<=fa)return '';
+  return aproxMediaHora(u-fa)||'';
+}
+
+function calcDescuentoDesdeO(r){
+  var o=limpiarHoraLlegada(r.llegadaTarde);
+  if(!o)return 0;
+  var partes=String(r.horario||'').split(/a/i);
+  var inicio=partes[0]?toMin(partes[0]):null;
+  var llegada=toMin(o);
+  if(inicio===null||llegada===null||llegada<=inicio)return 0;
+  return aproxMediaHora(llegada-inicio);
+}
+
+function calcValid(r){
+  if(esNovedad(r)){
+    return {ultimo:'-',primer:'-',cant:'-',extraHorario:'',llegada:'',descuento:0,extraNeto:'',extraDespues:'',total:'',tipo:'NOVEDAD',alerta:'',esNovedad:true,novedad:nombreNovedad(r),estado:'NOVEDAD',obs:nombreNovedad(r)};
+  }
+  var ced=normCed(r.cedula);
+  var fecha=fmtFecha(r.fecha);
+  var lista=cafam.filter(function(x){ return x.cedula===ced&&x.fecha===fecha; });
+  var hEx=null;
+  for(var k=0;k<horasEx.length;k++){
+    if(String(horasEx[k].horario).trim()===String(r.horario).trim()){ hEx=horasEx[k]; break; }
+  }
+  var alerta='';
+  if(!hEx&&r.horario)alerta='HORARIO NO ESTA EN TABLA';
+  var extraHorario=hEx&&hEx.extra!==''&&hEx.extra!=null?hEx.extra:'';
+  var llegada=limpiarHoraLlegada(r.llegadaTarde);
+  var descuento=calcDescuentoDesdeO(r);
+  var extraNeto='';
+  if(hEx)extraNeto=Math.max(0,parseNum(extraHorario)-descuento);
+  if(!lista.length){
+    if(descuento>0)alerta=(alerta?alerta+' | ':'')+'LLEGO TARDE '+llegada+' (-'+descuento+')';
+    return {ultimo:'X',primer:'X',cant:'X',extraHorario:extraHorario,llegada:llegada,descuento:descuento,extraNeto:extraNeto,extraDespues:'',total:extraNeto,tipo:extraNeto>0?'POR HORARIO':'SIN PEDIDOS',alerta:alerta||'Sin pedidos por cierre',esNovedad:false,estado:r.estado||'',obs:r.obsBase||''};
+  }
+  var mins=lista.map(function(x){ return toMin(x.horaCierre); }).filter(function(x){ return x!==null; });
+  var max=Math.max.apply(null,mins);
+  var min=Math.min.apply(null,mins);
+  function fmt(m){ return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'); }
+  var extraDespues=calcExtraDespues(r,max);
+  var total='';
+  if(extraNeto!==''){ total=r.aprobado?parseNum(extraDespues)+extraNeto:extraNeto; }
+  else if(r.aprobado&&parseNum(extraDespues)>0){ total=parseNum(extraDespues); }
+  var tipo='';
+  if(extraNeto>0&&parseNum(extraDespues)>0)tipo='AMBOS';
+  else if(extraNeto>0)tipo='POR HORARIO';
+  else if(parseNum(extraDespues)>0)tipo='POR ULTIMO PEDIDO';
+  else tipo='SIN EXTRA';
+  if(descuento>0){ alerta=(alerta?alerta+' | ':'')+'LLEGO TARDE '+llegada+' (-'+descuento+')'; }
+  return {ultimo:fmt(max),primer:fmt(min),cant:lista.length,extraHorario:extraHorario,llegada:llegada,descuento:descuento,extraNeto:extraNeto,extraDespues:extraDespues,total:total,tipo:tipo,alerta:alerta,esNovedad:false,estado:r.estado||'',obs:r.obsBase||''};
+}
+
+function tieneAlgun(c){ return parseNum(c.extraNeto)>0||parseNum(c.extraDespues)>0; }
+function tieneDespues(c){ return parseNum(c.extraDespues)>0; }
+function buscarCeco(pdv){
+  for(var i=0;i<cecos.length;i++){
+    if(String(cecos[i].f1).trim().toUpperCase()===String(pdv||'').trim().toUpperCase()) return cecos[i];
+  }
+  return {ceco:'',farm:''};
+}
+
+function calcAF_AG_AH(r){
+  var pro=String(r.proyecto||'').toUpperCase().trim();
+  var rel=String(r.relevo||'').toUpperCase().trim();
+  var af='';
+  if(rel==='COLABORATIVO')af='COLABORATIVO';
+  else if(rel==='RELEVO')af='PLANTA FIJA';
+  else if(pro==='CAFAM'||pro==='BACKUP'||pro==='COLSUBSIDIO')af='PLANTA FIJA';
+  var ag='';
+  if(af!=='PLANTA FIJA'){
+    if(rel.indexOf('ADICIONAL')>=0)ag='ADICIONAL';
+    else if(pro.indexOf('QUICK')>=0)ag='QUICK GO';
+  }
+  var ah='';
+  var idStr=r.idquick==null?'':String(r.idquick).trim();
+  if(idStr!==''&&!isNaN(Number(idStr.replace(',','.'))))ah=idStr;
+  return {af:af,ag:ag,ah:ah};
+}
+
+function filaCompleta(r){
+  var c=calcValid(r);
+  var ce=buscarCeco(r.pdv);
+  var faa=calcAF_AG_AH(r);
+  var obs2='Alto flujo, horario '+r.horario+' productividad '+c.cant+' domicilios';
+  if(c.esNovedad)obs2=c.novedad;
+  else if(c.obs)obs2=c.obs+' | '+obs2;
+  if(c.descuento>0)obs2='Llego tarde '+c.llegada+', descuento '+c.descuento+' | '+obs2;
+  return {A:r.fecha,B:r.ciudad,C:r.pdv,D:r.cedula,E:r.nombre,F:r.celular,G:r.placa,H:r.horario,I:r.proyecto,J:r.relevo,K:r.asistencia,L:r.idquick,M:c.estado,N:c.obs,O:c.llegada,P:c.ultimo,Q:c.primer,R:c.cant,S:c.extraDespues,T:c.extraHorario,U:c.total,V:r.fecha,W:'EFEMBER QUITIAN',X:ce.ceco,Y:ce.farm,Z:'GENERA TIEMPO DESPUES DEL HORARIO PROGRAMADO.',AA:r.cedula,AB:r.nombre,AC:obs2,AD:c.cant,AE:r.horario,AF:c.ultimo,AG:c.extraDespues,AH:'',AI:faa.af,AJ:faa.ag,AK:faa.ah,calc:c};
+}
+
+function renderValid(){
+  var f=(document.getElementById('fValid').value||'').toLowerCase();
+  var fFecha=document.getElementById('fFechaValid').value;
+  var fSel=document.getElementById('fSoloExtras').value;
+  var tb=document.getElementById('tbValid');
+  if(!tb)return;
+  tb.innerHTML='';
+  var totalSi=0,totalAdi=0,totalNov=0,totalAprob=0;
+  valid.forEach(function(r){
+    var c=calcValid(r);
+    if(c.esNovedad)totalNov++;
+    if(parseNum(c.extraDespues)>0)totalAdi++;
+    if(tieneAlgun(c))totalSi++;
+    if(r.aprobado)totalAprob++;
+  });
+  var d=document.getElementById('diagValid');
+  if(d){
+    if(!cafam.length){ d.textContent='Pendiente: Sube el Exportable en pestaña 3.'; }
+    else { d.textContent='Exportable: '+cafam.length+' pedidos | Con S mayor 0: '+totalAdi+' | Aprobados: '+totalAprob+' | Novedades: '+totalNov; }
+  }
+  var res=document.getElementById('resumenValid');
+  if(res){ res.innerHTML='S mayor 0: <b>'+totalAdi+'</b> | Con algún Extra: <b>'+totalSi+'</b> | Aprobados: <b>'+totalAprob+'</b> | Novedades: <b>'+totalNov+'</b>'; }
+  valid.forEach(function(r,i){
+    var c=calcValid(r);
+    if(fFecha&&fmtFecha(r.fecha)!==fFecha)return;
+    if(fSel==='SI'&&!tieneDespues(c))return;
+    if(fSel==='APROBADO'&&!r.aprobado)return;
+    if(fSel==='NOVEDAD'&&!c.esNovedad)return;
+    if(f&&!(String(r.cedula).indexOf(f)>=0||String(r.nombre).toLowerCase().indexOf(f)>=0||String(r.pdv).toLowerCase().indexOf(f)>=0)){ return; }
+    var tr=document.createElement('tr');
+    if(r.nuevo)tr.className='nuevo';
+    if(c.esNovedad)tr.className+=' novedad';
+    tr.innerHTML='<td><input type="date" value="'+esc(r.fecha)+'" onchange="valid['+i+'].fecha=this.value;renderValid();guardarValid()"></td><td><input value="'+esc(r.ciudad)+'" onchange="valid['+i+'].ciudad=this.value;guardarValid()"></td><td><input value="'+esc(r.pdv)+'" onchange="valid['+i+'].pdv=this.value;guardarValid()"></td><td><input value="'+esc(r.cedula)+'" onchange="valid['+i+'].cedula=this.value;renderValid();guardarValid()"></td><td><input value="'+esc(r.nombre)+'" onchange="valid['+i+'].nombre=this.value;guardarValid()"></td><td><input value="'+esc(r.horario)+'" onchange="valid['+i+'].horario=this.value;renderValid();guardarValid()"></td><td class="num-cell">'+esc(c.ultimo)+'</td><td class="num-cell">'+esc(c.primer)+'</td><td class="num-cell">'+esc(c.cant)+'</td><td class="num-cell">'+esc(c.extraDespues)+'</td><td class="num-cell">'+esc(c.extraHorario)+'</td><td><input value="'+esc(r.llegadaTarde||'')+'" placeholder="HH:MM" onchange="valid['+i+'].llegadaTarde=this.value;renderValid();guardarValid()"></td><td class="num-cell">'+esc(c.descuento||'')+'</td><td class="num-cell">'+esc(c.total)+'</td><td>'+esc(c.tipo)+'</td><td>'+(c.alerta?'<span class="badge-mal">'+esc(c.alerta)+'</span>':'')+'</td><td style="text-align:center"><input type="checkbox" '+(r.aprobado?'checked':'')+' onchange="valid['+i+'].aprobado=this.checked;renderValid();guardarValid()"></td><td><button class="btn-del-row" onclick="valid.splice('+i+',1);renderValid();guardarValid()">X</button></td>';
+    tb.appendChild(tr);
+  });
+}
+
+function addValidAbajo(){
+  var hoy=new Date();
+  var f=hoy.getFullYear()+'-'+String(hoy.getMonth()+1).padStart(2,'0')+'-'+String(hoy.getDate()).padStart(2,'0');
+  valid.push({fecha:f,ciudad:'MEDELLIN',pdv:'',cedula:'',nombre:'',celular:'',placa:'',horario:'',proyecto:'CAFAM',relevo:'',asistencia:'OK',idquick:'',estado:'',obsBase:'',llegadaTarde:'',nuevo:true,aprobado:false});
+  renderValid(); guardarValid();
+}
+
+async function plantillaCecos(){
+  var ok=await askConfirm('¿Descargar plantilla CECOS?'); if(!ok)return;
+  var wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['FARMACIA1','CECO','FARMACIA'],['BELLO',2802,'Drog. Cafam Bello Exi.']]),'CECOS');
+  XLSX.writeFile(wb,'PLANTILLA-CECOS.xlsx');
+  toast('Plantilla CECOS descargada');
+}
+
+async function plantillaHoras(){
+  var ok=await askConfirm('¿Descargar plantilla HORAS?'); if(!ok)return;
+  var wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['HORARIO','COLACION','TIEMPO EXTRA'],['06:00 A 13:00',0,0],['10:00 A 20:00',60,2]]),'HORAS EXTRAS');
+  XLSX.writeFile(wb,'PLANTILLA-HORAS-EXTRAS.xlsx');
+  toast('Plantilla HORAS descargada');
+}
+
+async function plantillaValid(){
+  var ok=await askConfirm('¿Descargar plantilla VALIDACIÓN?'); if(!ok)return;
+  var wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['FECHA','CIUDAD','PDV','CEDULA','NOMBRE','CELULAR','PLACA','HORARIO','PROYECTO','RELEVO','ASISTENCIA','ID QUICK GO','ESTADO','OBSERVACIONES','LLEGADA TARDE'],['2026-12-12','MEDELLIN','BELLO','1152212174','GABRIEL ALEJANDRO','3041271003','OYE82G','10:30 A 20:00','CAFAM','','OK','','','','11:00']]),'VALIDACION');
+  XLSX.writeFile(wb,'PLANTILLA-VALIDACION.xlsx');
+  toast('Plantilla VALIDACIÓN descargada');
+}
+
+function descargarCecos(){
+  var data=[['FARMACIA1','CECO','FARMACIA']];
+  cecos.forEach(function(r){ data.push([r.f1,r.ceco,r.farm]); });
+  var wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(data),'CECOS');
+  XLSX.writeFile(wb,'CECOS.xlsx');
+}
+
+function descargarHoras(){
+  var data=[['HORARIO','COLACION','TRABAJADAS','TIEMPO EXTRA','VALIDACION']];
+  horasEx.forEach(function(r){ var v=validacionHoras(r); data.push([r.horario,r.colacion,v.ht,r.extra,v.txt]); });
+  var wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(data),'HORAS EXTRAS');
+  XLSX.writeFile(wb,'HORAS-EXTRAS.xlsx');
+}
+
+function construirHoja3(lista){
+  var headers=['A servicio','B fecha','C tipo documento','D numero documento','E nombre','F telefono','G direccion','H barrio','I departamento','J ciudad','K fecha registro','L estado solicitud','M estado registro','N asesor'];
+  if(!exportRaw||!exportRaw.length){ return {data:[headers], total:0}; }
+  var hdr=exportRaw[0].map(function(h){ return String(h||'').toLowerCase(); });
+  function col(pals){
+    for(var i=0;i<hdr.length;i++){
+      var ok=true;
+      for(var j=0;j<pals.length;j++){ if(hdr[i].indexOf(pals[j])<0) ok=false; }
+      if(ok) return i;
+    }
+    return -1;
+  }
+  var iA=col(['servicio']); if(iA<0)iA=0;
+  var iB=col(['farmacia']); if(iB<0)iB=1;
+  var iM=col(['fecha','crea']); if(iM<0)iM=12;
+  var iN=col(['hora','crea']); if(iN<0)iN=13;
+  var iY=col(['estado']); if(iY<0)iY=24;
+  var iAP=col(['cedula']); if(iAP<0)iAP=41;
+  var iCC=col(['fecha','cierre']); if(iCC<0)iCC=54;
+  var iCE=col(['hora','cierre']); if(iCE<0)iCE=56;
+  var claves=new Set(lista.map(function(s){ return normCed(s.AA)+'|'+fmtFecha(s.A); }));
+  var out=[headers];
+  var total=0;
+  exportRaw.slice(1).forEach(function(p){
+    var est=String(p[iY]||'').trim().toUpperCase();
+    if(est!=='ENTREGADO')return;
+    var ced=normCed(p[iAP]);
+    var fec=fmtFecha(p[iCC]);
+    if(!claves.has(ced+'|'+fec))return;
+    total++;
+    out.push([p[iA],p[iB],p[iM],p[iN],p[iY],p[iAP],p[iCC],p[iCE]]);
+  });
+  return {data:out, total:total};
+}
+
+function exportarSoloExtras(){
+  var dataAU=[['A FECHA','B CIUDAD','C PDV','D CEDULA','E NOMBRE','F CELULAR','G PLACA','H HORARIO','I PROYECTO','J RELEVO','K ASISTENCIA','L ID QUICK GO','M ESTADO','N OBS','O LLEGADA','P ULTIMO','Q PRIMER','R CANT','S HORA EXTRA','T EXTRA HORARIO','U TOTAL','V APROBADO']];
+  var dataVAK=[['V FECHA','W RESPONSABLE','X CECO','Y FARMACIA','Z MOTIVO','AA CEDULA','AB NOMBRE','AC OBS','AD CANT','AE HORARIO','AF ULTIMO','AG HORA EXTRA','AH BLANCO','AI ES PLANTA','AJ TIPO2','AK ID']];
+  var conDespues=0;
+  var lista=[];
+  valid.forEach(function(r){
+    var s=filaCompleta(r);
+    var apr=r.aprobado?'SI':'NO';
+    var extraNetoTurno=s.calc.extraNeto!==''?s.calc.extraNeto:'';
+    var totalExport=r.aprobado?s.U:extraNetoTurno;
+    dataAU.push([s.A,s.B,s.C,s.D,s.E,s.F,s.G,s.H,s.I,s.J,s.K,s.L,s.M,s.N,s.O,s.P,s.Q,s.R,r.aprobado?s.S:'',s.T,totalExport,apr]);
+    if(parseNum(s.calc.extraDespues)>0&&r.aprobado){
+      conDespues++;
+      dataVAK.push([s.V,s.W,s.X,s.Y,s.Z,s.AA,s.AB,s.AC,s.AD,s.AE,s.AF,s.AG,s.AH,s.AI,s.AJ,s.AK]);
+      lista.push(s);
+    }
+  });
+  var h3=construirHoja3(lista);
+  var wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(dataAU),'VALIDACION HORAS EXTRAS');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(dataVAK),'ADICIONALES');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(h3.data),'EXPORTABLE FILTRADO');
+  XLSX.writeFile(wb,'EXPORTABLE-HORAS-EXTRAS.xlsx');
+  toast('Exportado: Validación '+valid.length+' | Adicionales '+conDespues+' | Filtrado '+h3.total);
+}
+
+/* ===== PARTE 2 - QUICK GO ===== */
+var datosQG=[], datosPegadosQG=[], datosFiltradosQG=[], listaValidarQG=new Set(), todosUsuariosQG=[],
+    filtroActivoQG=false, filtroDesdeQG=null, filtroHastaQG=null, filtroUsuariosQG=new Set(),
+    soloDupQG1=false, soloDupQG2=false, soloDupQG3=false, usuariosSeleccionadosQG=new Set(),
+    filtrosExcelQG={1:{},2:{},3:{}},
+    popupActualQG={pag:null,col:null,valores:[],seleccionados:new Set(),buscar:''},
+    filtroBotonQG={1:null,2:null,3:null},
+    mallaDatosQG=[], extrasDatosQG=[], ajustesListaQG=[];
+
+function limpiarQG(v){ if(v==null) return ''; return String(v).trim(); }
+function normQG(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim(); }
+function normHorarioQG(s){ return String(s||'').toUpperCase().replace(/\s+/g,' ').trim(); }
+
+function fechaHoraCol15QG(v){
+  if(!v) return {fecha:'',hora:''};
+  var d=v instanceof Date?v:new Date(v);
+  if(isNaN(d)) return {fecha:limpiarQG(v),hora:''};
+  return {
+    fecha:d.toLocaleDateString('es-CO',{day:'2-digit',month:'2-digit',year:'numeric'}),
+    hora:d.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit',hour12:true})
+  };
+}
+
+function parseFechaQG(str){
+  if(!str) return null;
+  var p=String(str).split('/');
+  if(p.length!==3) return null;
+  return new Date(p[2],p[1]-1,p[0]);
+}
+
+function parseFechaCualquieraQG(v){
+  if(!v) return null;
+  if(v instanceof Date) return new Date(v.getFullYear(), v.getMonth(), v.getDate());
+  var s=String(v).trim();
+  if(s.includes('-') && s.split('-')[0].length===4){
+    var p=s.split(' ')[0].split('-');
+    return new Date(p[0], p[1]-1, p[2]);
+  }
+  if(s.includes('/')){
+    var p2=s.split(' ')[0].split('/');
+    if(p2[2] && p2[2].length===4) return new Date(p2[2], p2[1]-1, p2[0]);
+  }
+  return parseFechaQG(s);
+}
+
+function esEsperaRelanzadoQG(a){ var x=(a||'').toLowerCase(); return x.includes('espera')||x.includes('relanz'); }
+function esTransitoQG(a){ var x=(a||'').toLowerCase(); return x.includes('transito')||x.includes('tránsito'); }
+
+function pillAsistenciaQG(a){
+  var x=(a||'').toLowerCase();
+  if(x.includes('asignado')) return '<span class="pill pill-asignado">'+a+'</span>';
+  if(x.includes('finalizado')) return '<span class="pill pill-finalizado">'+a+'</span>';
+  if(x.includes('cancel')||x.includes('relanz')||x.includes('espera')) return '<span class="pill pill-rojo">'+a+'</span>';
+  if(x.includes('transito')||x.includes('tránsito')) return '<span class="pill pill-transito">'+a+'</span>';
+  return a;
+}
+
+function alertasDuplicadosQG(lista){
+  var conteoID={}, conteoCedulaFecha={};
+  lista.forEach(function(r){
+    conteoID[r.ID]=(conteoID[r.ID]||0)+1;
+    var k=r.FECHA+'|'+r.CEDULA;
+    conteoCedulaFecha[k]=(conteoCedulaFecha[k]||0)+1;
+  });
+  return {conteoID:conteoID, conteoCedulaFecha:conteoCedulaFecha};
+}
+
+function esDuplicadoQG(r,conteoID,conteoCedulaFecha){
+  return conteoID[r.ID]>1 || (r.CEDULA && conteoCedulaFecha[r.FECHA+'|'+r.CEDULA]>1);
+}
+
+function esCedulaDuplicadaQG(r,conteoCedulaFecha){
+  return r.CEDULA && conteoCedulaFecha[r.FECHA+'|'+r.CEDULA]>1;
+}
+
+function debeSombrearQG(r,conteoCedulaFecha){
+  return esEsperaRelanzadoQG(r.ASISTENCIA) || esCedulaDuplicadaQG(r, conteoCedulaFecha);
+}
+
+function otrosProyectosQG(r){
+  var s=new Set();
+  datosQG.forEach(function(o){
+    if(o===r) return;
+    var misma=o.CEDULA && r.CEDULA && o.FECHA===r.FECHA && o.CEDULA===r.CEDULA;
+    var mismo=o.ID===r.ID;
+    if((misma||mismo) && o.MONTO && o.MONTO!==r.MONTO) s.add(o.MONTO);
+  });
+  return Array.from(s);
+}
+
+function textoAlertaQG(r,conteoID,conteoCedulaFecha){
+  var a=[];
+  if(conteoID[r.ID]>1) a.push('Este ID está repetido');
+  if(r.CEDULA && conteoCedulaFecha[r.FECHA+'|'+r.CEDULA]>1) a.push('Esta Cédula está repetida en esta fecha');
+  if(a.length){
+    var otros=otrosProyectosQG(r);
+    if(otros.length){ a.push(' - la otra está en: '+otros.join(', ')); }
+  }
+  return a.join('<br>');
+}
+
+function toggleDupQG(pag){
+  if(pag===1){ soloDupQG1=!soloDupQG1; document.getElementById('statDup').classList.toggle('activo',soloDupQG1); renderQG(); }
+  if(pag===2){ soloDupQG2=!soloDupQG2; document.getElementById('statDup2').classList.toggle('activo',soloDupQG2); renderPegadosQG(); }
+  if(pag===3){ soloDupQG3=!soloDupQG3; document.getElementById('statDup3').classList.toggle('activo',soloDupQG3); renderFiltroQG(); }
+}
+
+function filtrarBotonAsistenciaQG(pag,tipo){
+  if(tipo==='todos') filtroBotonQG[pag]=null;
+  else if(filtroBotonQG[pag]===tipo) filtroBotonQG[pag]=null;
+  else filtroBotonQG[pag]=tipo;
+  ['statAsig'+pag,'statFin'+pag,'statEsp'+pag,'statTra'+pag,'statTotal'+pag].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el) el.classList.remove('activo');
+  });
+  if(filtroBotonQG[pag]==='asignado') document.getElementById('statAsig'+pag).classList.add('activo');
+  if(filtroBotonQG[pag]==='finalizado') document.getElementById('statFin'+pag).classList.add('activo');
+  if(filtroBotonQG[pag]==='espera_relanzado') document.getElementById('statEsp'+pag).classList.add('activo');
+  if(filtroBotonQG[pag]==='transito') document.getElementById('statTra'+pag).classList.add('activo');
+  if(!filtroBotonQG[pag]) document.getElementById('statTotal'+pag).classList.add('activo');
+  refrescarPagQG(pag);
+}
+
+function aplicaFiltroBotonQG(lista,pag){
+  var t=filtroBotonQG[pag];
+  if(!t) return lista;
+  if(t==='asignado') return lista.filter(function(r){ return (r.ASISTENCIA||'').toLowerCase().includes('asignado'); });
+  if(t==='finalizado') return lista.filter(function(r){ return (r.ASISTENCIA||'').toLowerCase().includes('finalizado'); });
+  if(t==='espera_relanzado') return lista.filter(function(r){ return esEsperaRelanzadoQG(r.ASISTENCIA); });
+  if(t==='transito') return lista.filter(function(r){ return esTransitoQG(r.ASISTENCIA); });
+  return lista;
+}
+
+function actualizarContadoresBotonQG(listaBase,pag){
+  var asig=listaBase.filter(function(r){ return (r.ASISTENCIA||'').toLowerCase().includes('asignado'); }).length;
+  var fin=listaBase.filter(function(r){ return (r.ASISTENCIA||'').toLowerCase().includes('finalizado'); }).length;
+  var esp=listaBase.filter(function(r){ return esEsperaRelanzadoQG(r.ASISTENCIA); }).length;
+  var tra=listaBase.filter(function(r){ return esTransitoQG(r.ASISTENCIA); }).length;
+  var a=document.getElementById('asig'+pag), f=document.getElementById('fin'+pag), e=document.getElementById('esp'+pag), t=document.getElementById('tra'+pag);
+  if(a) a.innerText=asig; if(f) f.innerText=fin; if(e) e.innerText=esp; if(t) t.innerText=tra;
+}
+
+function crearHeadersQG(){
+  function htmlCols(cols,pag){
+    return cols.map(function(c){
+      if(c.k==='BORRAR'||c.k==='RESULTADO') return '<th><div><span>'+c.t+'</span></div></th>';
+      var activo=filtrosExcelQG[pag][c.k]?'activo':'';
+      return '<th><div><span>'+c.t+'</span><button class="btn-filtro '+activo+'" onclick="abrirFiltroExcelQG('+pag+',\''+c.k+'\',this,event)">▼</button></div></th>';
+    }).join('');
+  }
+  var cols1=[{k:'ID',t:'ID'},{k:'ASISTENCIA',t:'ASISTENCIA'},{k:'FECHA',t:'FECHA'},{k:'HORA',t:'HORA INGRESO'},{k:'CEDULA',t:'CEDULA'},{k:'NOMBRE',t:'NOMBRE'},{k:'PLACA',t:'PLACA'},{k:'CIUDAD',t:'CIUDAD'},{k:'DIRECCION',t:'DIRECCION'},{k:'MONTO',t:'USUARIO'},{k:'GANANCIAS',t:'GANANCIAS'},{k:'ALERTA',t:'ALERTA'},{k:'BORRAR',t:'BORRAR'}];
+  var cols2=[{k:'RESULTADO',t:'RESULTADO'},{k:'ID',t:'ID BUSCADO'},{k:'ASISTENCIA',t:'ASISTENCIA'},{k:'FECHA',t:'FECHA'},{k:'HORA',t:'HORA'},{k:'CEDULA',t:'CEDULA'},{k:'NOMBRE',t:'NOMBRE'},{k:'PLACA',t:'PLACA'},{k:'CIUDAD',t:'CIUDAD'},{k:'DIRECCION',t:'DIRECCION'},{k:'MONTO',t:'USUARIO'},{k:'GANANCIAS',t:'GANANCIAS'},{k:'ALERTA',t:'ALERTA'}];
+  var cols3=cols1.slice(0,12);
+  document.getElementById('head1').innerHTML=htmlCols(cols1,1);
+  document.getElementById('head2').innerHTML=htmlCols(cols2,2);
+  document.getElementById('head3').innerHTML=htmlCols(cols3,3);
+}
+
+function listaBaseParaFiltroQG(pag,colExcluir){
+  var dup=alertasDuplicadosQG(datosQG);
+  var lista=[];
+  if(pag===1){
+    var q=(document.getElementById('buscador')?.value||'').toLowerCase();
+    lista=datosQG.filter(function(r){ return Object.values(r).join(' ').toLowerCase().includes(q); });
+    if(soloDupQG1) lista=lista.filter(function(r){ return esDuplicadoQG(r,dup.conteoID,dup.conteoCedulaFecha); });
+  } else if(pag===2){
+    lista=Array.from(listaValidarQG).map(function(idB){ return datosQG.find(function(d){ return d.ID===idB; }); }).filter(Boolean);
+    if(soloDupQG2) lista=lista.filter(function(r){ return esDuplicadoQG(r,dup.conteoID,dup.conteoCedulaFecha); });
+  } else if(pag===3){
+    lista=datosQG;
+    if(filtroActivoQG) lista=listaFiltradaPorFiltro3QG();
+    if(soloDupQG3) lista=lista.filter(function(r){ return esDuplicadoQG(r,dup.conteoID,dup.conteoCedulaFecha); });
+  }
+  lista=aplicaFiltroBotonQG(lista,pag);
+  Object.entries(filtrosExcelQG[pag]).forEach(function(entry){
+    var col=entry[0], vals=entry[1];
+    if(col===colExcluir) return;
+    lista=lista.filter(function(r){
+      var campo=col==='ALERTA'?(textoAlertaQG(r,dup.conteoID,dup.conteoCedulaFecha)||'(Sin alerta)'):String(r[col]||'(Vacio)');
+      return vals.includes(campo);
+    });
+  });
+  return lista;
+}
+
+function listaFiltradaPorFiltro3QG(){
+  if(!filtroActivoQG) return datosQG;
+  var hastaFin=new Date(filtroHastaQG);
+  hastaFin.setHours(23,59,59,999);
+  var usuariosNorm=Array.from(filtroUsuariosQG).map(function(u){ return String(u).trim().toLowerCase(); });
+  return datosQG.filter(function(r){
+    var f=parseFechaQG(r.FECHA);
+    if(!f) return false;
+    return f>=filtroDesdeQG && f<=hastaFin && usuariosNorm.includes(String(r.MONTO||'').trim().toLowerCase());
+  });
+}
+
+function valoresUnicosQG(pag,col){
+  var base=listaBaseParaFiltroQG(pag,col);
+  var dup=alertasDuplicadosQG(datosQG);
+  var s=new Set();
+  base.forEach(function(r){
+    var v=col==='ALERTA'?(textoAlertaQG(r,dup.conteoID,dup.conteoCedulaFecha)||'(Sin alerta)'):String(r[col]||'(Vacio)');
+    s.add(v);
+  });
+  return Array.from(s).sort(function(a,b){ return a.localeCompare(b,'es'); });
+}
+
+function abrirFiltroExcelQG(pag,col,btn,ev){
+  ev.stopPropagation();
+  var rect=btn.getBoundingClientRect();
+  var valores=valoresUnicosQG(pag,col);
+  var guardado=filtrosExcelQG[pag][col];
+  var seleccionados;
+  if(!guardado) seleccionados=new Set(valores);
+  else {
+    seleccionados=new Set(guardado.filter(function(v){ return valores.includes(v); }));
+    if(seleccionados.size===0) seleccionados=new Set(valores);
+  }
+  popupActualQG={pag:pag,col:col,valores:valores,seleccionados:seleccionados,buscar:''};
+  dibujarPopupQG(rect.left, rect.bottom+4, col);
+}
+
+function dibujarPopupQG(x,y,col){
+  var listaFiltrada=popupActualQG.valores.filter(function(v){ return v.toLowerCase().includes(popupActualQG.buscar.toLowerCase()); });
+  var todos=popupActualQG.valores.length>0 && popupActualQG.valores.every(function(v){ return popupActualQG.seleccionados.has(v); });
+  var html='<div class="popup-filtro" style="left:'+Math.min(x, window.innerWidth-290)+'px;top:'+Math.min(y, window.innerHeight-420)+'px"><div onclick="limpiarFiltroExcelQG()" style="cursor:pointer;color:#dc2626;font-weight:700;font-size:12px">Borrar filtro de '+col+'</div><input placeholder="Buscar..." value="'+popupActualQG.buscar.replace(/"/g,'')+'" oninput="popupActualQG.buscar=this.value; dibujarPopupQG('+x+','+y+',\''+col+'\')" style="width:100%;margin:8px 0"><div style="max-height:180px;overflow-y:auto;border:1px solid #e2e8f0;border-radius:6px;padding:6px"><label><input type="checkbox" '+(todos?'checked':'')+' onchange="toggleTodosExcelQG(this)"> <b>(Seleccionar todo)</b></label>'+listaFiltrada.map(function(v){ return '<label><input type="checkbox" value="'+String(v).replace(/"/g,'')+'" '+(popupActualQG.seleccionados.has(v)?'checked':'')+' onchange="toggleUnoExcelQG(this)"> '+v+'</label>'; }).join('')+'</div><div class="popup-btns"><button onclick="cerrarPopupQG()">Cancelar</button><button onclick="aceptarFiltroExcelQG()" style="background:#16a34a;color:#fff;border-color:#16a34a">ACEPTAR</button></div></div>';
+  document.getElementById('popupExcel').innerHTML=html;
+}
+
+function toggleTodosExcelQG(el){
+  if(el.checked) popupActualQG.valores.forEach(function(v){ popupActualQG.seleccionados.add(v); });
+  else popupActualQG.seleccionados.clear();
+  var pop=document.querySelector('.popup-filtro');
+  dibujarPopupQG(pop?parseFloat(pop.style.left):100, pop?parseFloat(pop.style.top):100, popupActualQG.col);
+}
+
+function toggleUnoExcelQG(el){
+  if(el.checked) popupActualQG.seleccionados.add(el.value);
+  else popupActualQG.seleccionados.delete(el.value);
+  var pop=document.querySelector('.popup-filtro');
+  dibujarPopupQG(pop?parseFloat(pop.style.left):100, pop?parseFloat(pop.style.top):100, popupActualQG.col);
+}
+
+function limpiarFiltroExcelQG(){ delete filtrosExcelQG[popupActualQG.pag][popupActualQG.col]; cerrarPopupQG(); crearHeadersQG(); refrescarPagQG(popupActualQG.pag); }
+
+function aceptarFiltroExcelQG(){
+  var pag=popupActualQG.pag, col=popupActualQG.col;
+  if(popupActualQG.seleccionados.size===popupActualQG.valores.length || popupActualQG.seleccionados.size===0){
+    delete filtrosExcelQG[pag][col];
+  } else {
+    filtrosExcelQG[pag][col]=Array.from(popupActualQG.seleccionados);
+  }
+  cerrarPopupQG(); crearHeadersQG(); refrescarPagQG(pag);
+}
+
+function cerrarPopupQG(){ document.getElementById('popupExcel').innerHTML=''; popupActualQG={pag:null,col:null,valores:[],seleccionados:new Set(),buscar:''}; }
+function refrescarPagQG(pag){ if(pag===1) renderQG(); if(pag===2) renderPegadosQG(); if(pag===3) renderFiltroQG(); if(pag===4) renderAjustesQG(); }
+
+document.addEventListener('click',function(e){ if(!e.target.closest('.popup-filtro') && !e.target.closest('.btn-filtro')) cerrarPopupQG(); });
+
+function aplicaFiltrosExcelQG(lista,pag){
+  var filtros=filtrosExcelQG[pag];
+  if(!Object.keys(filtros).length) return lista;
+  var dup=alertasDuplicadosQG(datosQG);
+  return lista.filter(function(r){
+    return Object.entries(filtros).every(function(entry){
+      var col=entry[0], vals=entry[1];
+      var campo;
+      if(col==='ALERTA'){ var a=textoAlertaQG(r,dup.conteoID,dup.conteoCedulaFecha); campo=a||'(Sin alerta)'; }
+      else campo=String(r[col]||'(Vacio)');
+      return vals.includes(campo);
+    });
+  });
+}
+
+function cargarArchivoQG(e){ procesarArchivoQG(e.target.files[0]); e.target.value=''; }
+
+function procesarArchivoQG(file){
+  if(!file) return;
+  document.getElementById('archivo').innerText=file.name;
+  document.getElementById('ultimoArchivo').innerText='Último archivo: '+file.name;
+  var reader=new FileReader();
+  reader.onload=function(ev){
+    var wb=XLSX.read(ev.target.result,{type:'array',cellDates:true});
+    var hoja=wb.SheetNames[0];
+    if(wb.SheetNames.find(function(n){ return n.toUpperCase().includes('VALIDACION'); }) && !file.name.toLowerCase().includes('service')) hoja=wb.SheetNames.find(function(n){ return n.toUpperCase().includes('VALIDACION'); });
+    else if(wb.SheetNames.find(function(n){ return n.toUpperCase().includes('EXPORTABLE'); })) hoja=wb.SheetNames.find(function(n){ return n.toUpperCase().includes('EXPORTABLE'); });
+    var filas=XLSX.utils.sheet_to_json(wb.Sheets[hoja],{header:1,defval:'',raw:true});
+    var enc=filas[0].map(function(c){ return String(c||'').toLowerCase(); });
+    var esExportable=enc.join(' ').includes('id servicio')||file.name.toLowerCase().includes('service');
+    datosQG=[];
+    for(var i=1;i<filas.length;i++){
+      var f=filas[i];
+      if(!f[0]) continue;
+      if(esExportable){
+        var fh=fechaHoraCol15QG(f[14]);
+        datosQG.push({id:i,ID:limpiarQG(f[0]),ASISTENCIA:limpiarQG(f[35]),FECHA:fh.fecha,HORA:fh.hora,CEDULA:limpiarQG(f[30]),NOMBRE:limpiarQG(f[27]),PLACA:limpiarQG(f[33]),CIUDAD:limpiarQG(f[17]),DIRECCION:limpiarQG(f[38]),MONTO:limpiarQG(f[21]),GANANCIAS:limpiarQG(f[12])});
+      } else {
+        var fh2=fechaHoraCol15QG(f[2]);
+        datosQG.push({id:i,ID:limpiarQG(f[0]),ASISTENCIA:limpiarQG(f[1]),FECHA:fh2.fecha||limpiarQG(f[2]),HORA:fh2.hora||limpiarQG(f[3]),CEDULA:limpiarQG(f[4]),NOMBRE:limpiarQG(f[5]),PLACA:limpiarQG(f[7]),CIUDAD:limpiarQG(f[8]),DIRECCION:limpiarQG(f[9]),MONTO:limpiarQG(f[10]),GANANCIAS:limpiarQG(f[12])});
+      }
+    }
+    poblarUsuariosQG(); renderQG(); renderPegadosQG(); renderFiltroQG(); renderAjustesQG(); cargarFiltroGuardadoQG();
+    toast('Quick Go cargado: '+datosQG.length+' registros');
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+var dzQG=document.getElementById('dropZoneQG');
+if(dzQG){
+  dzQG.addEventListener('click',function(){ document.getElementById('fileInput').click(); });
+  dzQG.addEventListener('dragover',function(e){ e.preventDefault(); dzQG.style.background='#dcfce7'; dzQG.style.borderColor='#16a34a'; });
+  dzQG.addEventListener('dragleave',function(){ dzQG.style.background=''; dzQG.style.borderColor=''; });
+  dzQG.addEventListener('drop',function(e){ e.preventDefault(); dzQG.style.background=''; dzQG.style.borderColor=''; if(e.dataTransfer.files.length) procesarArchivoQG(e.dataTransfer.files[0]); });
+}
+
+document.addEventListener('paste',function(e){
+  var f=(e.clipboardData.files||[])[0];
+  if(f && document.getElementById('p-qg1').style.display!=='none') procesarArchivoQG(f);
+});
+
+function actualizarListaPegadaQG(){
+  var t=document.getElementById('listaPegada').value;
+  listaValidarQG=new Set(t.split(/[\n,; ]+/).map(function(s){ return s.trim(); }).filter(Boolean));
+  document.getElementById('infoLista').innerText='Lista: '+listaValidarQG.size+' | Guardados: '+JSON.parse(localStorage.getItem('ids_guardados')||'[]').length;
+  renderPegadosQG();
+}
+
+function cargarListaQG(e){
+  var file=e.target.files[0]; if(!file) return;
+  var r=new FileReader();
+  r.onload=function(ev){
+    var wb=XLSX.read(ev.target.result,{type:'array',cellDates:true});
+    var ws=wb.Sheets[wb.SheetNames[0]];
+    var filas=XLSX.utils.sheet_to_json(ws,{header:1,defval:''});
+    var vals=[];
+    filas.forEach(function(f){ f.forEach(function(c){ if(String(c).trim()) vals.push(String(c).trim()); }); });
+    if(vals.length&&isNaN(vals[0])) vals.shift();
+    document.getElementById('listaPegada').value=vals.join('\n');
+    actualizarListaPegadaQG();
+  };
+  r.readAsArrayBuffer(file);
+  e.target.value='';
+}
+
+function guardarIDsQG(){
+  var a=Array.from(listaValidarQG);
+  if(!a.length){ toast('Pega primero los ID'); return; }
+  localStorage.setItem('ids_guardados', JSON.stringify(a));
+  toast('Guardados '+a.length+' ID');
+  actualizarListaPegadaQG();
+}
+
+function cargarGuardadosQG(){
+  var g=JSON.parse(localStorage.getItem('ids_guardados')||'[]');
+  if(g.length){ document.getElementById('listaPegada').value=g.join('\n'); actualizarListaPegadaQG(); }
+}
+
+function limpiarListaQG(){
+  listaValidarQG.clear();
+  document.getElementById('listaPegada').value='';
+  localStorage.removeItem('ids_guardados');
+  actualizarListaPegadaQG();
+  toast('Lista borrada');
+}
+
+function renderPegadosQG(){
+  if(!listaValidarQG.size){
+    document.getElementById('tablaPegados').innerHTML='';
+    document.getElementById('vacio2').style.display='block';
+    datosPegadosQG=[];
+    document.getElementById('dupInfo2').innerText=0;
+    document.getElementById('total2').innerText=0;
+    actualizarContadoresBotonQG([],2);
+    return;
+  }
+  document.getElementById('vacio2').style.display='none';
+  var dup=alertasDuplicadosQG(datosQG);
+  var filas=[];
+  Array.from(listaValidarQG).forEach(function(idB){
+    var r=datosQG.find(function(d){ return d.ID===idB; });
+    if(r){ filas.push({r:r, idB:idB}); } else filas.push({r:null, idB:idB});
+  });
+  var encontrados=filas.filter(function(x){ return x.r; }).map(function(x){ return x.r; });
+  actualizarContadoresBotonQG(encontrados,2);
+  var dupEncontrados=encontrados.filter(function(r){ return esDuplicadoQG(r,dup.conteoID,dup.conteoCedulaFecha); }).length;
+  document.getElementById('dupInfo2').innerText=dupEncontrados;
+  document.getElementById('total2').innerText=filas.length;
+  var mostrar=filas;
+  if(soloDupQG2) mostrar=filas.filter(function(x){ return x.r && esDuplicadoQG(x.r,dup.conteoID,dup.conteoCedulaFecha); });
+  mostrar=mostrar.filter(function(o){ if(!o.r) return true; return aplicaFiltroBotonQG([o.r],2).length>0; });
+  if(Object.keys(filtrosExcelQG[2]).length){
+    mostrar=mostrar.filter(function(o){
+      if(!o.r) return false;
+      return Object.entries(filtrosExcelQG[2]).every(function(entry){
+        var col=entry[0], vals=entry[1];
+        var campo=col==='ID'?String(o.r.ID):String(o.r[col]||'(Vacio)');
+        if(col==='ALERTA'){ campo=textoAlertaQG(o.r,dup.conteoID,dup.conteoCedulaFecha)||'(Sin alerta)'; }
+        return vals.includes(campo);
+      });
+    });
+  }
+  datosPegadosQG=mostrar.filter(function(x){ return x.r; }).map(function(x){ return x.r; });
+  document.getElementById('tablaPegados').innerHTML=mostrar.map(function(o){
+    var r=o.r, idB=o.idB;
+    if(r){
+      var al=textoAlertaQG(r,dup.conteoID,dup.conteoCedulaFecha);
+      var claseFila=debeSombrearQG(r, dup.conteoCedulaFecha)?'fila-sombreada':'';
+      return '<tr class="'+claseFila+'"><td><span class="ok">SI ESTA</span></td><td><b>'+idB+'</b></td><td>'+pillAsistenciaQG(r.ASISTENCIA)+'</td><td>'+r.FECHA+'</td><td>'+r.HORA+'</td><td>'+r.CEDULA+'</td><td>'+r.NOMBRE+'</td><td>'+r.PLACA+'</td><td>'+r.CIUDAD+'</td><td>'+r.DIRECCION+'</td><td>'+r.MONTO+'</td><td>'+(r.GANANCIAS||'')+'</td><td><span class="alerta">'+al+'</span></td></tr>';
+    } else {
+      return '<tr><td><span class="no">NO ESTA</span></td><td><b>'+idB+'</b></td><td colspan="11">No aparece en el exportable</td></tr>';
+    }
+  }).join('');
+}
+
+function conteosPorUsuarioQG(){
+  var desde=document.getElementById('fechaDesde').value;
+  var hasta=document.getElementById('fechaHasta').value;
+  var lista=datosQG;
+  if(desde && hasta){
+    var d1=new Date(desde+'T00:00:00'), d2=new Date(hasta+'T23:59:59');
+    lista=datosQG.filter(function(r){ var f=parseFechaQG(r.FECHA); return f && f>=d1 && f<=d2; });
+  } else if(desde || hasta){
+    var solo=desde||hasta;
+    var d1b=new Date(solo+'T00:00:00'), d2b=new Date(solo+'T23:59:59');
+    lista=datosQG.filter(function(r){ var f=parseFechaQG(r.FECHA); return f && f>=d1b && f<=d2b; });
+  }
+  var mapa={};
+  lista.forEach(function(r){ if(r.MONTO) mapa[r.MONTO]=(mapa[r.MONTO]||0)+1; });
+  return mapa;
+}
+
+function actualizarConteosUsuariosQG(){
+  var q=document.getElementById('buscarUsuario').value.toLowerCase();
+  renderCheckUsuariosQG(todosUsuariosQG.filter(function(u){ return u.toLowerCase().includes(q); }));
+}
+
+function poblarUsuariosQG(){
+  todosUsuariosQG=Array.from(new Set(datosQG.map(function(r){ return r.MONTO; }).filter(Boolean))).sort();
+  renderCheckUsuariosQG(todosUsuariosQG);
+}
+
+function renderCheckUsuariosQG(lista){
+  var div=document.getElementById('listaUsuarios');
+  if(!lista.length){ div.innerHTML='<p class="muted-note" style="padding:8px">No hay usuarios</p>'; return; }
+  var conteos=conteosPorUsuarioQG();
+  div.innerHTML=lista.map(function(u){
+    return '<label class="check-item"><span style="display:flex;gap:10px;align-items:center"><input type="checkbox" value="'+u+'" '+(usuariosSeleccionadosQG.has(u)?'checked':'')+' onchange="toggleUsuarioQG(this)"> <span>'+u+'</span></span><span style="background:#dbeafe;color:#1e40af;padding:3px 10px;border-radius:20px;font-weight:700;font-size:11px">'+(conteos[u]||0)+'</span></label>';
+  }).join('');
+}
+
+function toggleUsuarioQG(el){ if(el.checked) usuariosSeleccionadosQG.add(el.value); else usuariosSeleccionadosQG.delete(el.value); contarUsuariosQG(); }
+function filtrarUsuariosQG(){ var q=document.getElementById('buscarUsuario').value.toLowerCase(); renderCheckUsuariosQG(todosUsuariosQG.filter(function(u){ return u.toLowerCase().includes(q); })); }
+function contarUsuariosQG(){ document.getElementById('cuantosUsuarios').innerText=usuariosSeleccionadosQG.size+' seleccionados'; }
+
+function seleccionarTodosUsuariosQG(){
+  var visibles=Array.from(document.querySelectorAll('#listaUsuarios input')).map(function(c){ return c.value; });
+  visibles.forEach(function(v){ usuariosSeleccionadosQG.add(v); });
+  renderCheckUsuariosQG(todosUsuariosQG.filter(function(u){ return u.toLowerCase().includes(document.getElementById('buscarUsuario').value.toLowerCase()); }));
+  contarUsuariosQG();
+}
+
+function limpiarUsuariosQG(){ usuariosSeleccionadosQG.clear(); renderCheckUsuariosQG(todosUsuariosQG); contarUsuariosQG(); }
+
+function aplicarFiltroQG(){
+  var desde=document.getElementById('fechaDesde').value;
+  var hasta=document.getElementById('fechaHasta').value;
+  if(!desde || !hasta){ toast('Escoge Fecha desde y hasta (si es hoy, pon la misma)'); return; }
+  if(!usuariosSeleccionadosQG.size){ toast('Chulea 1 o varios usuarios'); return; }
+  filtroActivoQG=true;
+  filtroDesdeQG=new Date(desde+'T00:00:00');
+  filtroHastaQG=new Date(hasta+'T23:59:59');
+  filtroUsuariosQG=new Set(Array.from(usuariosSeleccionadosQG));
+  document.getElementById('infoFiltro').innerText='Filtrando: desde '+desde+' hasta '+hasta+' - '+Array.from(filtroUsuariosQG).join(', ');
+  renderFiltroQG(); renderAjustesQG();
+}
+
+function limpiarFiltroQG(){
+  filtroActivoQG=false;
+  document.getElementById('infoFiltro').innerText='Sin filtro - mostrando todos';
+  renderFiltroQG(); renderAjustesQG();
+}
+
+function guardarFiltroQG(){
+  var desde=document.getElementById('fechaDesde').value;
+  var hasta=document.getElementById('fechaHasta').value;
+  if(!desde||!hasta||!usuariosSeleccionadosQG.size){ toast('Escoge Fecha, hasta y usuarios para guardar'); return; }
+  localStorage.setItem('filtro_guardado', JSON.stringify({desde:desde, hasta:hasta, usuarios:Array.from(usuariosSeleccionadosQG)}));
+  toast('Filtro guardado');
+  document.getElementById('infoFiltro').innerText='Filtro guardado: desde '+desde+' hasta '+hasta+' - '+Array.from(usuariosSeleccionadosQG).join(', ');
+}
+
+function cargarFiltroGuardadoQG(){
+  var g=JSON.parse(localStorage.getItem('filtro_guardado')||'null');
+  if(g){
+    document.getElementById('fechaDesde').value=g.desde||'';
+    document.getElementById('fechaHasta').value=g.hasta||'';
+    usuariosSeleccionadosQG=new Set(g.usuarios||[]);
+    document.getElementById('infoFiltro').innerText='Filtro guardado: desde '+g.desde+' hasta '+g.hasta+' - '+(g.usuarios||[]).join(', ')+' (chulea y dale Filtrar)';
+    renderCheckUsuariosQG(todosUsuariosQG);
+    contarUsuariosQG();
+  }
+}
+
+function renderFiltroQG(){
+  var lista=datosQG;
+  if(filtroActivoQG) lista=listaFiltradaPorFiltro3QG();
+  var dup=alertasDuplicadosQG(datosQG);
+  var dups=lista.filter(function(r){ return esDuplicadoQG(r,dup.conteoID,dup.conteoCedulaFecha); }).length;
+  document.getElementById('dupInfo3').innerText=dups;
+  document.getElementById('total3').innerText=lista.length;
+  actualizarContadoresBotonQG(lista,3);
+  if(soloDupQG3) lista=lista.filter(function(r){ return esDuplicadoQG(r,dup.conteoID,dup.conteoCedulaFecha); });
+  lista=aplicaFiltroBotonQG(lista,3);
+  lista=aplicaFiltrosExcelQG(lista,3);
+  datosFiltradosQG=lista;
+  document.getElementById('tablaFiltro').innerHTML=lista.map(function(r){
+    var claseFila=debeSombrearQG(r, dup.conteoCedulaFecha)?'fila-sombreada':'';
+    return '<tr class="'+claseFila+'"><td><b>'+r.ID+'</b></td><td>'+pillAsistenciaQG(r.ASISTENCIA)+'</td><td>'+r.FECHA+'</td><td>'+r.HORA+'</td><td>'+r.CEDULA+'</td><td>'+r.NOMBRE+'</td><td>'+r.PLACA+'</td><td>'+r.CIUDAD+'</td><td>'+r.DIRECCION+'</td><td>'+r.MONTO+'</td><td>'+(r.GANANCIAS||'')+'</td><td><span class="alerta">'+textoAlertaQG(r,dup.conteoID,dup.conteoCedulaFecha)+'</span></td></tr>';
+  }).join('');
+}
+
+function renderQG(){
+  var q=(document.getElementById('buscador')?.value||'').toLowerCase();
+  var filtrados=datosQG.filter(function(r){ return Object.values(r).join(' ').toLowerCase().includes(q); });
+  var dup=alertasDuplicadosQG(datosQG);
+  var dups=datosQG.filter(function(r){ return esDuplicadoQG(r,dup.conteoID,dup.conteoCedulaFecha); }).length;
+  document.getElementById('dupInfo').innerText=dups;
+  actualizarContadoresBotonQG(datosQG,1);
+  if(soloDupQG1) filtrados=filtrados.filter(function(r){ return esDuplicadoQG(r,dup.conteoID,dup.conteoCedulaFecha); });
+  filtrados=aplicaFiltroBotonQG(filtrados,1);
+  filtrados=aplicaFiltrosExcelQG(filtrados,1);
+  document.getElementById('tabla').innerHTML=filtrados.map(function(r){
+    var claseFila=debeSombrearQG(r, dup.conteoCedulaFecha)?'fila-sombreada':'';
+    return '<tr class="'+claseFila+'"><td><b>'+r.ID+'</b></td><td>'+pillAsistenciaQG(r.ASISTENCIA)+'</td><td>'+r.FECHA+'</td><td>'+r.HORA+'</td><td>'+r.CEDULA+'</td><td>'+r.NOMBRE+'</td><td>'+r.PLACA+'</td><td>'+r.CIUDAD+'</td><td title="'+r.DIRECCION+'">'+r.DIRECCION+'</td><td>'+r.MONTO+'</td><td>'+(r.GANANCIAS||'')+'</td><td><span class="alerta">'+textoAlertaQG(r,dup.conteoID,dup.conteoCedulaFecha)+'</span></td><td><button class="del" onclick="borrarUnoQG('+r.id+')">X</button></td></tr>';
+  }).join('');
+  document.getElementById('total').innerText=datosQG.length;
+  document.getElementById('mostrados').innerText=filtrados.length;
+  document.getElementById('vacio').style.display=datosQG.length?'none':'block';
+}
+
+async function borrarUnoQG(id){
+  var ok=await askConfirm('¿Borrar este registro?'); if(!ok) return;
+  datosQG=datosQG.filter(function(r){ return r.id!==id; });
+  renderQG();
+}
+
+async function borrarTodoQG(){
+  var ok=await askConfirm('¿Borrar todos los datos de Quick Go?'); if(!ok) return;
+  datosQG=[];
+  document.getElementById('archivo').innerText='Sin archivo';
+  renderQG();
+  toast('Datos Quick Go borrados');
+}
+
+function exportarExcelQG(lista,nombre){
+  if(!lista.length){ toast('No hay nada para exportar'); return; }
+  var filas=[['ID','ASISTENCIA','FECHA','HORA INGRESO','CEDULA','NOMBRE','PLACA','CIUDAD','DIRECCION','USUARIO','GANANCIAS']].concat(lista.map(function(r){ return [r.ID,r.ASISTENCIA,r.FECHA,r.HORA,r.CEDULA,r.NOMBRE,r.PLACA,r.CIUDAD,r.DIRECCION,r.MONTO,r.GANANCIAS||'']; }));
+  var ws=XLSX.utils.aoa_to_sheet(filas);
+  ws['!cols']=[{wch:12},{wch:18},{wch:12},{wch:12},{wch:14},{wch:28},{wch:12},{wch:14},{wch:45},{wch:22},{wch:14}];
+  var wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'VALIDACION');
+  XLSX.writeFile(wb, nombre+'_validacion.xlsx');
+}
+
+function descargarPlantillaMallaQG(){
+  var filas=[['FECHA','CIUDAD','PDV','CEDULA','NOMBRE','CELULAR','# PLACA','HORARIO / NOVEDAD','PROYECTO','RELEVO','ASISTENCIA','ID QUICK GO','ESTADO','OBSERVACIONES','LLEGADA TARDE'],['2026-12-16','CARTAGENA','PMREIA','123456789','ROMI EJEMPLO','3000000000','ABC12G','11:00 A 20:00','CAFAM','','OK','17194776','','','']];
+  var ws=XLSX.utils.aoa_to_sheet(filas);
+  ws['!cols']=[{wch:12},{wch:12},{wch:12},{wch:14},{wch:28},{wch:12},{wch:10},{wch:18},{wch:12},{wch:10},{wch:10},{wch:14},{wch:10},{wch:20},{wch:14}];
+  var wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'VALIDACION');
+  XLSX.writeFile(wb, 'PLANTILLA-MALLA.xlsx');
+}
+
+function descargarPlantillaExtrasQG(){
+  var filas=[['HORARIO CAFAM','COLACION','TIEMPO EXTRA'],['11:00 A 20:00',60,1],['08:00 A 18:00',60,2]];
+  var ws=XLSX.utils.aoa_to_sheet(filas);
+  ws['!cols']=[{wch:18},{wch:12},{wch:14}];
+  var wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'HORAS EXTRAS');
+  XLSX.writeFile(wb, 'PLANTILLA-HORAS-EXTRAS.xlsx');
+}
+
+function parseHoraQG(v){
+  if(v==null||v==='') return null;
+  if(v instanceof Date) return v.getHours()*60+v.getMinutes();
+  if(typeof v==='number'){ if(v<1) return Math.round(v*24*60); return null; }
+  var s=String(v).trim().toLowerCase();
+  var pm=s.includes('pm'), am=s.includes('am');
+  s=s.replace(/am|pm/g,'').trim();
+  var partes=s.split(':');
+  if(partes.length<2) return null;
+  var h=parseInt(partes[0]), m=parseInt(partes[1]);
+  if(isNaN(h)||isNaN(m)) return null;
+  if(pm && h<12) h+=12;
+  if(am && h===12) h=0;
+  return h*60+m;
+}
+
+function parseHorarioRangoQG(v){
+  if(v==null||v==='') return {ingreso:null, salida:null, txt:''};
+  if(v instanceof Date) return {ingreso:v.getHours()*60+v.getMinutes(), salida:null, txt:''};
+  var s=String(v).trim();
+  var matches=s.match(/(\d{1,2}:\d{2}\s*(?:am|pm|a\.m\.|p\.m\.)?)/gi);
+  if(matches && matches.length>=2){ return {ingreso:parseHoraQG(matches[0]), salida:parseHoraQG(matches[1]), txt:s}; }
+  if(matches && matches.length===1){ return {ingreso:parseHoraQG(matches[0]), salida:null, txt:s}; }
+  return {ingreso:null, salida:null, txt:s};
+}
+
+function esNovedadQG(txt){
+  var n=normQG(txt);
+  return n.includes('no asisti') || n.includes('incapacidad') || n.includes('permiso') || n.includes('vacacion') || n.includes('ausente') || n.includes('novedad');
+}
+
+function minutosAHoraQG(min){
+  if(min==null) return '';
+  var h=Math.floor(min/60), m=min%60;
+  var ap=h>=12?'PM':'AM';
+  var h12=h%12; if(h12===0) h12=12;
+  return String(h12).padStart(2,'0')+':'+String(m).padStart(2,'0')+' '+ap;
+}
+
+function minutosAHora24QG(min){
+  if(min==null) return '';
+  var h=Math.floor(min/60), m=min%60;
+  return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
+}
+
+function horaInputValueQG(min){
+  if(min==null) return '';
+  var h=Math.floor(min/60), m=min%60;
+  return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
+}
+
+function detectarTipoArchivoQG(filas){
+  if(!filas.length) return 'otro';
+  for(var i=0;i<Math.min(10, filas.length);i++){
+    var n=filas[i].map(function(c){ return normQG(c); }).join(' ');
+    if(n.includes('cedula')) return 'malla';
+    if(n.includes('colacion') || (n.includes('horario cafam') && n.includes('tiempo extra'))) return 'extras';
+    if(n.includes('tiempo extra') && n.includes('horario')) return 'extras';
+  }
+  return 'otro';
+}
+
+function mostrarAvisoCruzadoQG(msg){
+  var el=document.getElementById('avisoCruzado');
+  el.style.display='block';
+  el.innerText=msg;
+  setTimeout(function(){ el.style.display='none'; }, 8000);
+}
+
+function leerArchivoGenericoQG(file, callback, esExtras){
+  var reader=new FileReader();
+  reader.onload=function(ev){
+    var wb=XLSX.read(ev.target.result,{type:'array',cellDates:true});
+    var nombreHoja=wb.SheetNames[0];
+    if(!esExtras && wb.SheetNames.find(function(n){ return normQG(n).includes('validacion'); })) nombreHoja=wb.SheetNames.find(function(n){ return normQG(n).includes('validacion'); });
+    if(esExtras && wb.SheetNames.find(function(n){ return normQG(n).includes('horas'); })) nombreHoja=wb.SheetNames.find(function(n){ return normQG(n).includes('horas'); });
+    var ws=wb.Sheets[nombreHoja];
+    var filas=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:true});
+    if(!filas.length){ callback([]); return; }
+    var tipoReal=detectarTipoArchivoQG(filas);
+    if(!esExtras && tipoReal==='extras'){
+      mostrarAvisoCruzadoQG('Ese archivo era Tabla Horas Extras, lo puse solo en Tabla Horas Extras.');
+      leerArchivoGenericoQG(file, function(res){ extrasDatosQG=res; var ne=document.getElementById('nombreExtras'); if(ne) ne.innerText=file.name+' - auto-corregido'; renderAjustesQG(); }, true);
+      callback([]); return;
+    }
+    if(esExtras && tipoReal==='malla'){
+      mostrarAvisoCruzadoQG('Ese archivo era Malla, lo puse solo en Malla.');
+      leerArchivoGenericoQG(file, function(res){ mallaDatosQG=res; var nm=document.getElementById('nombreMalla'); if(nm) nm.innerText=file.name+' - auto-corregido'; renderAjustesQG(); }, false);
+      callback([]); return;
+    }
+    var idxEnc=0;
+    for(var i=0;i<Math.min(10, filas.length);i++){
+      var n2=filas[i].map(function(c){ return normQG(c); }).join(' ');
+      if(n2.includes('cedula')||n2.includes('horario')||n2.includes('id quick')||n2.includes('id')){ idxEnc=i; break; }
+    }
+    var enc=filas[idxEnc].map(function(c){ return normQG(c); });
+    if(esExtras){
+      var iHor=enc.findIndex(function(c){ return c.includes('horario'); });
+      var iCol=enc.findIndex(function(c){ return c.includes('colacion'); });
+      var iExtra=enc.findIndex(function(c){ return c.includes('tiempo extra')||c.includes('extra'); });
+      var out=[];
+      for(var ii=idxEnc+1;ii<filas.length;ii++){
+        var f=filas[ii];
+        if(!f[iHor]) continue;
+        out.push({HORARIO_TXT:limpiarQG(f[iHor]), HORARIO_NORM:normHorarioQG(f[iHor]), COLACION:parseFloat(f[iCol])||0, TIEMPO_EXTRA:parseFloat(f[iExtra])||0});
+      }
+      callback(out); return;
+    }
+    var iCed=enc.findIndex(function(c){ return c.includes('cedula'); });
+    var iHorario=enc.findIndex(function(c){ return c.includes('horario')||c.includes('novedad'); });
+    var iSalida=enc.findIndex(function(c){ return c.includes('salida')||c.includes('hora salida'); });
+    var iIngreso=enc.findIndex(function(c){ return c.includes('hora ingreso')||c.includes('ingreso'); });
+    var iNombre=enc.findIndex(function(c){ return c.includes('nombre'); });
+    var iFecha=enc.findIndex(function(c){ return c.includes('fecha'); });
+    var iID=enc.findIndex(function(c){ return c.includes('id quick')||c==='id'||c.includes('id servicio'); });
+    var iProyecto=enc.findIndex(function(c){ return c.includes('proyecto')||c.includes('cliente'); });
+    var iLlegada=enc.findIndex(function(c){ return c.includes('llegada tarde')||c.includes('llegada')||c.includes('retardo'); });
+    var out2=[];
+    for(var j=idxEnc+1;j<filas.length;j++){
+      var ff=filas[j];
+      var ced=iCed>=0?limpiarQG(ff[iCed]):'';
+      var idv=iID>=0?limpiarQG(ff[iID]):'';
+      if(!ced && !idv) continue;
+      var salida=null, ingreso=null, horarioTxt='';
+      if(iHorario>=0){
+        horarioTxt=limpiarQG(ff[iHorario]);
+        var rango=parseHorarioRangoQG(ff[iHorario]);
+        ingreso=rango.ingreso; salida=rango.salida;
+      }
+      if(iSalida>=0 && parseHoraQG(ff[iSalida])!=null) salida=parseHoraQG(ff[iSalida]);
+      if(iIngreso>=0 && parseHoraQG(ff[iIngreso])!=null) ingreso=parseHoraQG(ff[iIngreso]);
+      var llegadaMin=null;
+      if(iLlegada>=0){ llegadaMin=parseHoraQG(ff[iLlegada]); }
+      if(llegadaMin==null && ff.length>14){ var v15=parseHoraQG(ff[14]); if(v15!=null) llegadaMin=v15; }
+      var fechaTxt='', fechaObj=null;
+      if(iFecha>=0){
+        var fv=ff[iFecha];
+        if(fv instanceof Date){
+          fechaObj=new Date(fv.getFullYear(), fv.getMonth(), fv.getDate());
+          fechaTxt=fechaObj.toLocaleDateString('es-CO',{day:'2-digit',month:'2-digit',year:'numeric'});
+        } else {
+          fechaTxt=limpiarQG(fv);
+          fechaObj=parseFechaCualquieraQG(fv);
+        }
+      }
+      out2.push({CEDULA:ced, ID:idv, SALIDA:salida, SALIDA_TXT:minutosAHoraQG(salida), INGRESO_MALLA:ingreso, LLEGADA_TARDE_MIN:llegadaMin, LLEGADA_TARDE_TXT:llegadaMin!=null?minutosAHora24QG(llegadaMin):'', HORARIO_TXT:horarioTxt, HORARIO_NORM:normHorarioQG(horarioTxt), NOMBRE:iNombre>=0?limpiarQG(ff[iNombre]):'', FECHA:fechaTxt, FECHA_OBJ:fechaObj?fechaObj.getTime():null, PROYECTO:iProyecto>=0?limpiarQG(ff[iProyecto]):'', ES_NOVEDAD:esNovedadQG(horarioTxt)});
+    }
+    callback(out2);
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function cargarMallaQG(e){
+  var f=e.target.files[0]; if(!f) return;
+  var nm=document.getElementById('nombreMalla'); if(nm) nm.innerText=f.name;
+  leerArchivoGenericoQG(f, function(res){ if(res.length) { mallaDatosQG=res; } renderAjustesQG(); }, false);
+  e.target.value='';
+}
+
+function cargarExtrasQG(e){
+  var f=e.target.files[0]; if(!f) return;
+  var ne=document.getElementById('nombreExtras'); if(ne) ne.innerText=f.name+' - plasmado';
+  leerArchivoGenericoQG(f, function(res){ if(res.length) { extrasDatosQG=res; } renderAjustesQG(); }, true);
+  e.target.value='';
+}
+
+function guardarMallaQG(){
+  if(!mallaDatosQG.length){ toast('Primero sube la Malla'); return; }
+  try{
+    localStorage.setItem('malla_guardada', JSON.stringify(mallaDatosQG));
+    var ig=document.getElementById('infoGuardadoAjustes'); if(ig) ig.innerText='Malla guardada: '+mallaDatosQG.length+' filas';
+    toast('Malla guardada');
+  }catch(err){ toast('No se pudo guardar, archivo muy grande.'); }
+}
+
+function guardarExtrasQG(){
+  if(!extrasDatosQG.length){ toast('Primero sube Horas Extras'); return; }
+  try{
+    localStorage.setItem('extras_guardadas', JSON.stringify(extrasDatosQG));
+    var ig=document.getElementById('infoGuardadoAjustes'); if(ig) ig.innerText='Horas Extras guardadas: '+extrasDatosQG.length+' filas';
+    toast('Horas Extras guardadas');
+  }catch(err){ toast('No se pudo guardar.'); }
+}
+
+function borrarGuardadoAjustesQG(){
+  localStorage.removeItem('malla_guardada');
+  localStorage.removeItem('extras_guardadas');
+  var ig=document.getElementById('infoGuardadoAjustes'); if(ig) ig.innerText='Guardado borrado';
+  toast('Guardado borrado');
+}
+
+function cargarGuardadoAjustesQG(){
+  try{
+    var m=JSON.parse(localStorage.getItem('malla_guardada')||'null');
+    var ex=JSON.parse(localStorage.getItem('extras_guardadas')||'null');
+    if(m){ mallaDatosQG=m; var nm=document.getElementById('nombreMalla'); if(nm) nm.innerText='Malla guardada ('+m.length+')'; }
+    if(ex){ extrasDatosQG=ex; var ne=document.getElementById('nombreExtras'); if(ne) ne.innerText='Extras guardadas ('+ex.length+') - plasmado'; }
+    if(m||ex){ var ig=document.getElementById('infoGuardadoAjustes'); if(ig) ig.innerText='Cargado desde guardado'; renderAjustesQG(); }
+  }catch(e){}
+}
+
+function limpiarAjustesQG(){
+  mallaDatosQG=[]; extrasDatosQG=[]; ajustesListaQG=[];
+  var nm=document.getElementById('nombreMalla'); if(nm) nm.innerText='Sin Malla';
+  var ne=document.getElementById('nombreExtras'); if(ne) ne.innerText='Sin archivo Extras';
+  renderAjustesQG();
+}
+
+function cambiarSalidaQG(idx,val){
+  var min=parseHoraQG(val);
+  if(ajustesListaQG[idx]){ ajustesListaQG[idx].SALIDA_MIN=min; ajustesListaQG[idx].SALIDA_TXT=val; }
+  recalcularAjustesDesdeEdicionQG();
+}
+
+function cambiarValorQG(idx,val){
+  if(ajustesListaQG[idx]){ ajustesListaQG[idx].VALOR=val; ajustesListaQG[idx].VALOR_MANUAL=true; }
+}
+
+function calcularExtrasParaQG(a,turno){
+  if(a.ES_NOVEDAD) return 0;
+  if(a.LLEGADA_TARDE_MIN!=null && a.SALIDA_MIN!=null){
+    var total=(a.SALIDA_MIN - a.LLEGADA_TARDE_MIN)/60;
+    if(total<0) total+=24;
+    return Math.max(0, total - turno);
+  }
+  var enTabla=extrasDatosQG.find(function(e){ return e.HORARIO_NORM===a.HORARIO_NORM; });
+  if(enTabla) return enTabla.TIEMPO_EXTRA;
+  if(a.INGRESO_MIN!=null && a.SALIDA_MIN!=null){
+    var total2=(a.SALIDA_MIN - a.INGRESO_MIN)/60;
+    if(total2<0) total2+=24;
+    return Math.max(0, total2 - turno);
+  }
+  return 0;
+}
+
+function recalcularAjustesDesdeEdicionQG(){
+  var turno=parseFloat(document.getElementById('turnoNormal').value||8);
+  ajustesListaQG.forEach(function(a){
+    a.HORAS_EXTRAS=calcularExtrasParaQG(a, turno);
+    if(a.INGRESO_MIN!=null && a.SALIDA_MIN!=null){
+      var total=(a.SALIDA_MIN-a.INGRESO_MIN)/60;
+      if(total<0) total+=24;
+      a.HORAS_TOTAL=total;
+    }
+  });
+  dibujarAjustesQG();
+}
+
+function textoRetardoQG(a){
+  if(a.LLEGADA_TARDE_MIN==null || a.INGRESO_MALLA==null) return '-';
+  var diff=(a.LLEGADA_TARDE_MIN - a.INGRESO_MALLA)/60;
+  if(diff<=0) return '-';
+  return minutosAHora24QG(a.LLEGADA_TARDE_MIN)+' ('+diff.toFixed(1)+'h tarde)';
+}
+
+function renderAjustesQG(){
+  mallaDatosQG = valid.map(function(v){
+    var r=parseHorarioRangoQG(v.horario);
+    var lleg=parseHoraQG(limpiarHoraLlegada(v.llegadaTarde));
+    return {
+      CEDULA:String(v.cedula||''), ID:String(v.idquick||''), SALIDA:r.salida,
+      INGRESO_MALLA:r.ingreso, LLEGADA_TARDE_MIN:lleg, LLEGADA_TARDE_TXT:v.llegadaTarde||'',
+      HORARIO_TXT:v.horario||'', HORARIO_NORM:normHorarioQG(v.horario||''),
+      NOMBRE:v.nombre||'', FECHA:v.fecha||'',
+      FECHA_OBJ:v.fecha?new Date(v.fecha+'T00:00:00').getTime():null,
+      PROYECTO:v.proyecto||'', ES_NOVEDAD:esNovedadQG(v.horario||'')
+    };
+  });
+  extrasDatosQG = horasEx.map(function(h){ return {HORARIO_NORM:normHorarioQG(h.horario), TIEMPO_EXTRA:parseFloat(h.extra)||0}; });
+  var turno=parseFloat(document.getElementById('turnoNormal')?.value||8);
+  var usarFiltro=document.getElementById('usarFiltroAjustes')?.checked;
+  var infoEl=document.getElementById('infoFiltroAjustes');
+  if(!mallaDatosQG.length){
+    ajustesListaQG=[];
+    if(infoEl) infoEl.innerText='Sin Malla - sube la Malla VALIDACIÓN en el cuadro verde.';
+    dibujarAjustesQG();
+    return;
+  }
+  var baseExportable=datosQG;
+  var mallaFiltrada=mallaDatosQG;
+  if(usarFiltro && filtroActivoQG){
+    baseExportable=listaFiltradaPorFiltro3QG();
+    var desde=new Date(filtroDesdeQG); desde.setHours(0,0,0,0);
+    var hasta=new Date(filtroHastaQG); hasta.setHours(23,59,59,999);
+    mallaFiltrada=mallaDatosQG.filter(function(m){ if(m.FECHA_OBJ==null) return true; var f=new Date(m.FECHA_OBJ); return f>=desde && f<=hasta; });
+    if(infoEl) infoEl.innerText='Usando filtro: '+document.getElementById('fechaDesde').value+' a '+document.getElementById('fechaHasta').value+' | Exportable: '+baseExportable.length+' | Malla: '+mallaFiltrada.length+' de '+mallaDatosQG.length;
+  } else {
+    if(infoEl) infoEl.innerText='Sin filtro de pestaña 7 - usando toda la Malla y todo el Exportable.';
+  }
+  var mapaCedula={}, mapaID={};
+  mallaFiltrada.forEach(function(m){ if(m.CEDULA) mapaCedula[m.CEDULA]=m; if(m.ID) mapaID[m.ID]=m; });
+  var lista=[];
+  baseExportable.forEach(function(d){
+    var m=mapaCedula[d.CEDULA] || mapaID[d.ID];
+    if(!m) return;
+    var ingresoMin=parseHoraQG(d.HORA)!=null?parseHoraQG(d.HORA):m.INGRESO_MALLA;
+    var salidaMin=m.SALIDA;
+    var total=0;
+    if(ingresoMin!=null && salidaMin!=null){ total=(salidaMin-ingresoMin)/60; if(total<0) total+=24; }
+    var previo=ajustesListaQG.find(function(a){ return a.CEDULA===d.CEDULA && a.ID===d.ID; });
+    var a={
+      CEDULA:d.CEDULA, NOMBRE:d.NOMBRE||m.NOMBRE||'', FECHA:d.FECHA||m.FECHA||'', ID:d.ID,
+      CLIENTE:d.MONTO||m.PROYECTO||'', GANANCIAS:d.GANANCIAS||'',
+      INGRESO_TXT:minutosAHoraQG(ingresoMin)||d.HORA||'', INGRESO_MIN:ingresoMin,
+      INGRESO_MALLA:m.INGRESO_MALLA, LLEGADA_TARDE_MIN:m.LLEGADA_TARDE_MIN,
+      LLEGADA_TARDE_TXT:m.LLEGADA_TARDE_TXT||'', SALIDA_MIN:salidaMin,
+      SALIDA_TXT:minutosAHoraQG(salidaMin), HORARIO_TXT:m.HORARIO_TXT||'',
+      HORARIO_NORM:m.HORARIO_NORM||'', ES_NOVEDAD:m.ES_NOVEDAD||false,
+      HORAS_TOTAL:total, HORAS_EXTRAS:0, VALOR:previo?previo.VALOR:'',
+      VALOR_MANUAL:previo?previo.VALOR_MANUAL:false, MOTIVO:'AJUSTE TURNO'
+    };
+    a.HORAS_EXTRAS=calcularExtrasParaQG(a, turno);
+    a.RETARDO_TXT=textoRetardoQG(a);
+    lista.push(a);
+  });
+  ajustesListaQG=lista;
+  dibujarAjustesQG();
+}
+
+function dibujarAjustesQG(){
+  var totalExtras=ajustesListaQG.reduce(function(s,a){ return s+(a.HORAS_EXTRAS||0); },0);
+  document.getElementById('totalAjustes').innerText=ajustesListaQG.length;
+  document.getElementById('totalHorasExtras').innerText=totalExtras.toFixed(1);
+  document.getElementById('sinSalida').innerText=ajustesListaQG.filter(function(a){ return a.SALIDA_MIN==null; }).length;
+  document.getElementById('vacio4').style.display=ajustesListaQG.length?'none':'block';
+  document.getElementById('tablaAjustes').innerHTML=ajustesListaQG.map(function(a,i){
+    var retardoHtml=a.RETARDO_TXT && a.RETARDO_TXT!=='-'?'<span class="pill pill-retardo">'+a.RETARDO_TXT+'</span>':'-';
+    return '<tr><td>'+a.CEDULA+'</td><td>'+a.NOMBRE+'</td><td>'+a.FECHA+'</td><td>'+a.ID+'</td><td>'+a.CLIENTE+'</td><td>'+(a.INGRESO_TXT||'-')+'</td><td><input type="time" value="'+horaInputValueQG(a.SALIDA_MIN)+'" onchange="cambiarSalidaQG('+i+', this.value)"></td><td>'+(a.HORARIO_TXT||'')+'</td><td>'+document.getElementById('turnoNormal').value+'h</td><td>'+retardoHtml+'</td><td><span class="pill pill-extra">'+(a.HORAS_EXTRAS||0).toFixed(1)+' h</span></td><td>'+(a.GANANCIAS||'')+'</td><td><input type="text" value="'+(a.VALOR||'')+'" placeholder="Tú lo pones" style="width:120px" oninput="cambiarValorQG('+i+', this.value)" onfocus="this.select()"></td></tr>';
+  }).join('');
+}
+
+function exportarAjustesQG(){
+  if(!ajustesListaQG.length){ toast('Primero sube Malla, Exportable y pon el Filtro'); return; }
+  var filas=[['Fecha Servicio','ID','Cliente','Motivo Ajuste','PAGO A QUICKER / AJUSTE','VALOR AJUSTE','HORAS A PAGAR','RETARDO']].concat(ajustesListaQG.map(function(a){ return [a.FECHA, a.ID, a.CLIENTE, 'AJUSTE TURNO', 'PAGO A QUICKER', a.VALOR||'', a.HORAS_EXTRAS?Number(a.HORAS_EXTRAS.toFixed(1)):0, a.RETARDO_TXT||'-']; }));
+  var ws=XLSX.utils.aoa_to_sheet(filas);
+  ws['!cols']=[{wch:14},{wch:12},{wch:20},{wch:22},{wch:22},{wch:20},{wch:14},{wch:18}];
+  var wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'AJUSTES');
+  XLSX.writeFile(wb, 'ajustes_por_cedula.xlsx');
+}
+
+crearHeadersQG();
+cargarGuardadosQG();
+cargarFiltroGuardadoQG();
+cargarGuardadoAjustesQG();
+renderCecos();
+renderHoras();
+renderValid();
+renderQG();
+</script>
+</body>
+</html>
