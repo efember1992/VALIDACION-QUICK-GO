@@ -2735,9 +2735,17 @@ function dibujarAjustesQG(){
 
 function exportarAjustesQG(){
   if(!ajustesListaQG.length){ toast('Primero sube Malla, Exportable y pon el Filtro'); return; }
-  var filas=[['Fecha Servicio','ID','Cliente','Motivo Ajuste','PAGO A QUICKER / AJUSTE','VALOR AJUSTE','HORAS A PAGAR','RETARDO']].concat(ajustesListaQG.map(function(a){ return [a.FECHA, a.ID, a.CLIENTE, 'AJUSTE TURNO', 'PAGO A QUICKER', a.VALOR||'', a.HORAS_EXTRAS?Number(a.HORAS_EXTRAS.toFixed(1)):0, a.RETARDO_TXT||'-']; }));
+  var conteoPedidos={};
+  datosQG.forEach(function(d){
+    var clave=String(d.CEDULA||'')+'|'+String(d.FECHA||'');
+    conteoPedidos[clave]=(conteoPedidos[clave]||0)+1;
+  });
+  var filas=[['Fecha Servicio','ID','Cliente','Motivo Ajuste','PAGO A QUICKER / AJUSTE','VALOR AJUSTE','HORAS A PAGAR','RETARDO','CANTIDAD PEDIDOS']].concat(ajustesListaQG.map(function(a){
+    var clave=String(a.CEDULA||'')+'|'+String(a.FECHA||'');
+    return [a.FECHA, a.ID, a.CLIENTE, 'AJUSTE TURNO', 'PAGO A QUICKER', a.VALOR||'', a.HORAS_EXTRAS?Number(a.HORAS_EXTRAS.toFixed(1)):0, a.RETARDO_TXT||'-', conteoPedidos[clave]||0];
+  }));
   var ws=XLSX.utils.aoa_to_sheet(filas);
-  ws['!cols']=[{wch:14},{wch:12},{wch:20},{wch:22},{wch:22},{wch:20},{wch:14},{wch:18}];
+  ws['!cols']=[{wch:14},{wch:12},{wch:20},{wch:22},{wch:22},{wch:20},{wch:14},{wch:18},{wch:18}];
   var wb=XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, 'AJUSTES');
   XLSX.writeFile(wb, 'ajustes_por_cedula.xlsx');
