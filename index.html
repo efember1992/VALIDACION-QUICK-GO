@@ -2754,7 +2754,13 @@ function exportarAjustesQG(){
   ws['!cols']=[{wch:14},{wch:12},{wch:20},{wch:22},{wch:22},{wch:20},{wch:14},{wch:18},{wch:18}];
   var wb=XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, 'AJUSTES');
-  XLSX.writeFile(wb, 'ajustes_por_cedula.xlsx');
+  var desde=document.getElementById('fechaDesde').value;
+  var hasta=document.getElementById('fechaHasta').value;
+  function fechaBonita(f){ if(!f) return ''; var p=f.split('-'); return p[2]+'-'+p[1]+'-'+p[0]; }
+  var nombreArchivo='ajustes_por_cedula.xlsx';
+  if(desde && hasta) nombreArchivo='Ajustes del '+fechaBonita(desde)+' al '+fechaBonita(hasta)+'.xlsx';
+  else if(desde) nombreArchivo='Ajustes del '+fechaBonita(desde)+'.xlsx';
+  XLSX.writeFile(wb, nombreArchivo);
 }
 
 crearHeadersQG();
