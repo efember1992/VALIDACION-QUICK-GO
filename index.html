@@ -1529,7 +1529,6 @@ function guardarExport(){
   if(!cafam.length){ toast('No hay exportable para guardar'); return; }
   try{
     localStorage.setItem('cafamGuardado',JSON.stringify(cafam));
-    localStorage.setItem('exportRawGuardado',JSON.stringify(exportRaw));
     toast('Exportable guardado ('+cafam.length+')');
   }catch(e){ toast('No se pudo guardar: '+e.message); }
 }
