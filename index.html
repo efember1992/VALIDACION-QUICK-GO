@@ -1009,6 +1009,7 @@
       <button class="btn btn-green" onclick="document.getElementById('fileInput').click()">⬆️ Adjuntar Exportable</button>
       <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" onchange="cargarArchivoQG(event)" style="display:none">
       <button class="btn btn-red" onclick="borrarTodoQG()">🗑️ Borrar todo</button>
+      <button class="btn btnGuardar" onclick="guardarExportQG()">💾 Guardar</button>
       <button class="btn btn-green" onclick="exportarExcelQG(datosQG,'exportable')">⬇️ Exportar Excel</button>
       <input type="text" id="buscador" placeholder="🔍 Buscar..." oninput="renderQG()">
     </div>
@@ -1518,13 +1519,35 @@ function finishExport(){
 }
 
 function eliminarExport(){
-  cafam=[]; exportRaw=null;
+    cafam=[]; exportRaw=[]; localStorage.removeItem('cafamGuardado'); localStorage.removeItem('exportRawGuardado');
   document.getElementById('msgExport').textContent='Exportable eliminado.';
   document.getElementById('msgFechaExp').textContent='';
   renderValid();
 }
 
-function renderCecos(){
+function guardarExport(){
+  if(!cafam.length){ toast('No hay exportable para guardar'); return; }
+  try{
+    localStorage.setItem('cafamGuardado',JSON.stringify(cafam));
+    localStorage.setItem('exportRawGuardado',JSON.stringify(exportRaw));
+    toast('Exportable guardado ('+cafam.length+')');
+  }catch(e){ toast('No se pudo guardar: '+e.message); }
+}
+  function cargarExportGuardado(){
+  try{
+    var c=localStorage.getItem('cafamGuardado'); if(!c) return;
+    cafam=JSON.parse(c);
+    exportRaw=JSON.parse(localStorage.getItem('exportRawGuardado')||'[]');
+    document.getElementById('msgExport').textContent='Exportable guardado: '+cafam.length+' filas.';
+    var fechas=[];
+    cafam.forEach(function(x){ if(x.fecha&&fechas.indexOf(x.fecha)<0) fechas.push(x.fecha); });
+    fechas.sort();
+    document.getElementById('msgFechaExp').textContent='Fechas: '+fechas.join(', ');
+    renderValid();
+  }catch(e){}
+}
+cargarExportGuardado();
+  function renderCecos(){
   var f=(document.getElementById('fCecos').value||'').toLowerCase();
   var tb=document.getElementById('tbCecos');
   tb.innerHTML='';
