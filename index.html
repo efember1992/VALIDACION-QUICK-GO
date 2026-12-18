@@ -1148,6 +1148,8 @@
             <th>HORARIO MALLA</th>
             <th>TURNO</th>
             <th>RETARDO</th>
+            <th>PEDIDOS</th>
+<th>APROBADO</th>
             <th>HORAS A PAGAR</th>
             <th>GANANCIAS</th>
             <th>VALOR AJUSTE</th>
@@ -2624,7 +2626,22 @@ function cambiarSalidaQG(idx,val){
   recalcularAjustesDesdeEdicionQG();
 }
 
-function cambiarValorQG(idx,val){
+function cambiarAprobadoQG(i, marcado){
+  if(ajustesListaQG[i]) ajustesListaQG[i].APROBADO=marcado;
+}
+function cambiarHorasQG(i, val){
+  var a=ajustesListaQG[i]; if(!a) return;
+  var nuevas=parseFloat(String(val).replace(',','.'))||0;
+  var viejas=a.HORAS_EXTRAS||0;
+  var valor=parseFloat(String(a.VALOR||'').replace(/[^0-9.-]/g,''));
+  if(viejas>0 && !isNaN(valor) && valor>0){
+    a.VALOR=Math.round(valor/viejas*nuevas);
+  }
+  a.HORAS_EXTRAS=nuevas;
+  a.HORAS_MANUAL=true;
+  dibujarAjustesQG();
+}
+  function cambiarValorQG(idx, val){
   if(ajustesListaQG[idx]){ ajustesListaQG[idx].VALOR=val; ajustesListaQG[idx].VALOR_MANUAL=true; }
 }
 
@@ -2718,10 +2735,10 @@ function renderAjustesQG(){
       LLEGADA_TARDE_TXT:m.LLEGADA_TARDE_TXT||'', SALIDA_MIN:salidaMin,
       SALIDA_TXT:minutosAHoraQG(salidaMin), HORARIO_TXT:m.HORARIO_TXT||'',
       HORARIO_NORM:m.HORARIO_NORM||'', ES_NOVEDAD:m.ES_NOVEDAD||false,
-      HORAS_TOTAL:total, HORAS_EXTRAS:0, VALOR:previo?previo.VALOR:'',
+              HORAS_TOTAL:total, HORAS_EXTRAS:previo?previo.HORAS_EXTRAS:0, HORAS_MANUAL:previo?previo.HORAS_MANUAL:false, APROBADO:previo?previo.APROBADO:false, VALOR:previo?previo.VALOR:'',
       VALOR_MANUAL:previo?previo.VALOR_MANUAL:false, MOTIVO:'AJUSTE TURNO'
     };
-    a.HORAS_EXTRAS=calcularExtrasParaQG(a, turno);
+        if(!a.HORAS_MANUAL) a.HORAS_EXTRAS=calcularExtrasParaQG(a, turno);
     a.RETARDO_TXT=textoRetardoQG(a);
     lista.push(a);
   });
@@ -2737,7 +2754,7 @@ function dibujarAjustesQG(){
   document.getElementById('vacio4').style.display=ajustesListaQG.length?'none':'block';
   document.getElementById('tablaAjustes').innerHTML=ajustesListaQG.map(function(a,i){
     var retardoHtml=a.RETARDO_TXT && a.RETARDO_TXT!=='-'?'<span class="pill pill-retardo">'+a.RETARDO_TXT+'</span>':'-';
-    return '<tr><td>'+a.CEDULA+'</td><td>'+a.NOMBRE+'</td><td>'+a.FECHA+'</td><td>'+a.ID+'</td><td>'+a.CLIENTE+'</td><td>'+(a.INGRESO_TXT||'-')+'</td><td><input type="time" value="'+horaInputValueQG(a.SALIDA_MIN)+'" onchange="cambiarSalidaQG('+i+', this.value)"></td><td>'+(a.HORARIO_TXT||'')+'</td><td>'+document.getElementById('turnoNormal').value+'h</td><td>'+retardoHtml+'</td><td><span class="pill pill-extra">'+(a.HORAS_EXTRAS||0).toFixed(1)+' h</span></td><td>'+(a.GANANCIAS||'')+'</td><td><input type="text" value="'+(a.VALOR||'')+'" placeholder="Tú lo pones" style="width:120px" oninput="cambiarValorQG('+i+', this.value)" onfocus="this.select()"></td></tr>';
+    return '<tr><td>'+a.CEDULA+'</td><td>'+a.NOMBRE+'</td><td>'+a.FECHA+'</td><td>'+a.ID+'</td><td>'+a.CLIENTE+'</td><td>'+(a.INGRESO_TXT||'-')+'</td><td><input type="time" value="'+horaInputValueQG(a.SALIDA_MIN)+'" onchange="cambiarSalidaQG('+i+', this.value)"></td><td>'+(a.HORARIO_TXT||'')+'</td><td>'+document.getElementById('turnoNormal').value+'h</td><td>'+retardoHtml+'</td><td>'+(function(){var fv=valid.find(function(v){return normCed(v.cedula)===normCed(a.CEDULA) && fmtFecha(v.fecha)===fmtFecha(a.FECHA);}); return fv?calcValid(fv).cant:'';})()+'</td><td><input type="checkbox" '+(a.APROBADO?'checked':'')+' onchange="cambiarAprobadoQG('+i+', this.checked)" style="width:22px;height:22px"></td><td><input type="number" step="0.5" min="0" value="'+(a.HORAS_EXTRAS||0).toFixed(1)+'" style="width:70px" onchange="cambiarHorasQG('+i+', this.value)" onfocus="this.select()"> h</td><td>'+(a.GANANCIAS||'')+'</td><td><input type="text" value="'+(a.VALOR||'')+'" placeholder="Tú lo pones" style="width:120px" oninput="cambiarValorQG('+i+', this.value)" onfocus="this.select()"></td></tr>';
   }).join('');
 }
 
@@ -2748,7 +2765,7 @@ function exportarAjustesQG(){
       return normCed(v.cedula)===normCed(a.CEDULA) && fmtFecha(v.fecha)===fmtFecha(a.FECHA);
     });
     var cantPedidos=filaValid?calcValid(filaValid).cant:'';
-    return [a.FECHA, a.ID, a.CLIENTE, 'AJUSTE TURNO', 'PAGO A QUICKER', a.VALOR||'', a.HORAS_EXTRAS?Number(a.HORAS_EXTRAS.toFixed(1)):0, a.RETARDO_TXT||'-', cantPedidos];
+       return [a.FECHA, a.ID, a.CLIENTE, 'AJUSTE TURNO', 'PAGO A QUICKER', a.APROBADO?(a.VALOR||''):0, (a.APROBADO && a.HORAS_EXTRAS)?Number(a.HORAS_EXTRAS.toFixed(1)):0, a.RETARDO_TXT||'-', cantPedidos];
   }));
   var ws=XLSX.utils.aoa_to_sheet(filas);
   ws['!cols']=[{wch:14},{wch:12},{wch:20},{wch:22},{wch:22},{wch:20},{wch:14},{wch:18},{wch:18}];
