@@ -2733,7 +2733,7 @@ function renderAjustesQG(){
       INGRESO_TXT:minutosAHoraQG(ingresoMin)||d.HORA||'', INGRESO_MIN:ingresoMin,
       INGRESO_MALLA:m.INGRESO_MALLA, LLEGADA_TARDE_MIN:m.LLEGADA_TARDE_MIN,
       LLEGADA_TARDE_TXT:m.LLEGADA_TARDE_TXT||'', SALIDA_MIN:salidaMin,
-      SALIDA_TXT:minutosAHoraQG(salidaMin), HORARIO_TXT:m.HORARIO_TXT||'',
+      SALIDA_TXT:minutosAHoraQG(salidaMin), HORARIO_TXT:(ingresoMin!=null&&salidaMin!=null?horaInputValueQG(ingresoMin)+' A '+horaInputValueQG(salidaMin):(m.HORARIO_TXT||'')),
       HORARIO_NORM:m.HORARIO_NORM||'', ES_NOVEDAD:m.ES_NOVEDAD||false,
               HORAS_TOTAL:total, HORAS_EXTRAS:previo?previo.HORAS_EXTRAS:0, HORAS_MANUAL:previo?previo.HORAS_MANUAL:false, APROBADO:previo?previo.APROBADO:false, VALOR:previo?previo.VALOR:'',
       VALOR_MANUAL:previo?previo.VALOR_MANUAL:false, MOTIVO:'AJUSTE TURNO'
