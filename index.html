@@ -2394,10 +2394,27 @@ async function borrarUnoQG(id){
 async function borrarTodoQG(){
   var ok=await askConfirm('¿Borrar todos los datos de Quick Go?'); if(!ok) return;
   datosQG=[];
+    localStorage.removeItem('datosQGGuardado');
   document.getElementById('archivo').innerText='Sin archivo';
   renderQG();
   toast('Datos Quick Go borrados');
 }
+  function guardarExportQG(){
+  try{
+    if(!datosQG.length){ toast('No hay datos Quick Go para guardar'); return; }
+    localStorage.setItem('datosQGGuardado', JSON.stringify(datosQG));
+    toast('Quick Go guardado: '+datosQG.length+' registros');
+  }catch(e){ alert('No se pudo guardar Quick Go: '+e.message); }
+}
+function cargarQGGuardado(){
+  try{
+    var d=localStorage.getItem('datosQGGuardado'); if(!d) return;
+    datosQG=JSON.parse(d);
+    document.getElementById('archivo').innerText='Quick Go guardado: '+datosQG.length+' registros';
+    renderQG();
+  }catch(e){}
+}
+cargarQGGuardado();
 
 function exportarExcelQG(lista,nombre){
   if(!lista.length){ toast('No hay nada para exportar'); return; }
