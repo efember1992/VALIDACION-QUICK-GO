@@ -2376,12 +2376,20 @@ async function borrarTodoQG(){
 
 function exportarExcelQG(lista,nombre){
   if(!lista.length){ toast('No hay nada para exportar'); return; }
-  var filas=[['ID','ASISTENCIA','FECHA','HORA INGRESO','CEDULA','NOMBRE','PLACA','CIUDAD','DIRECCION','USUARIO','GANANCIAS']].concat(lista.map(function(r){ return [r.ID,r.ASISTENCIA,r.FECHA,r.HORA,r.CEDULA,r.NOMBRE,r.PLACA,r.CIUDAD,r.DIRECCION,r.MONTO,r.GANANCIAS||'']; }));
+  var filas=[['ID','ASISTENCIA','FECHA','HORA INGRESO','CEDULA','NOMBRE','PLACA','CIUDAD','DIRECCION','USUARIO','GANANCIAS']].concat(lista.map(function(r){ return [r.ID,r.ASISTENCIA,r.FECHA,r.HORA,r.CEDULA,r.NOMBRE,r.PLACA,r.CIUDAD,r.DIRECCION,r.MONTO,r.GANANCIAS]; }));
   var ws=XLSX.utils.aoa_to_sheet(filas);
   ws['!cols']=[{wch:12},{wch:18},{wch:12},{wch:12},{wch:14},{wch:28},{wch:12},{wch:14},{wch:45},{wch:22},{wch:14}];
   var wb=XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, 'VALIDACION');
-  XLSX.writeFile(wb, nombre+'_validacion.xlsx');
+  var nombreArchivo=nombre+'_validacion.xlsx';
+  if(nombre==='filtrar'){
+    var desde=document.getElementById('fechaDesde').value;
+    var hasta=document.getElementById('fechaHasta').value;
+    function fechaBonita(f){ if(!f) return ''; var p=f.split('-'); return p[2]+'-'+p[1]+'-'+p[0]; }
+    if(desde && hasta) nombreArchivo='Validación del '+fechaBonita(desde)+' al '+fechaBonita(hasta)+'.xlsx';
+    else if(desde) nombreArchivo='Validación del '+fechaBonita(desde)+'.xlsx';
+  }
+  XLSX.writeFile(wb, nombreArchivo);
 }
 
 function descargarPlantillaMallaQG(){
