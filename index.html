@@ -1760,7 +1760,7 @@ function descargarHoras(){
 }
 
 function construirHoja3(lista){
-  var headers=['A servicio','B fecha','C tipo documento','D numero documento','E nombre','F telefono','G direccion','H barrio','I departamento','J ciudad','K fecha registro','L estado solicitud','M estado registro','N asesor'];
+  var headers=['servicio','farmacia_asignada','fecha_creacion','hora_creacion','estado','cedula_mensajero','fecha_cierre','hora_cierre_registrada'];
   if(!exportRaw||!exportRaw.length){ return {data:[headers], total:0}; }
   var hdr=exportRaw[0].map(function(h){ return String(h||'').toLowerCase(); });
   function col(pals){
