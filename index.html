@@ -2411,6 +2411,7 @@ function cargarQGGuardado(){
     var d=localStorage.getItem('datosQGGuardado'); if(!d) return;
     datosQG=JSON.parse(d);
     document.getElementById('archivo').innerText='Quick Go guardado: '+datosQG.length+' registros';
+    poblarUsuariosQG();
     renderQG();
   }catch(e){}
 }
