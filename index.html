@@ -2955,8 +2955,7 @@ function exportarAjustesQG(){
       return normCed(v.cedula)===normCed(a.CEDULA) && fmtFecha(v.fecha)===fmtFecha(a.FECHA);
     });
     var cantPedidos=filaValid?calcValid(filaValid).cant:'';
-       return [a.FECHA, a.ID, a.CLIENTE, 'AJUSTE TURNO', 'PAGO A QUICKER', a.APROBADO?(a.VALOR||''):0, (a.APROBADO && a.HORAS_EXTRAS)?Number(a.HORAS_EXTRAS.toFixed(1)):0, a.RETARDO_TXT||'-', cantPedidos];
-  }));
+return [a.FECHA, a.ID, a.CLIENTE, 'AJUSTE TURNO', 'PAGO A QUICKER', (a.VALOR||85000), (a.APROBADO && a.HORAS_EXTRAS)?Number(a.HORAS_EXTRAS.toFixed(1)):0, a.RETARDO_TXT||'-', cantPedidos];  }));
   var ws=XLSX.utils.aoa_to_sheet(filas);
   ws['!cols']=[{wch:14},{wch:12},{wch:20},{wch:22},{wch:22},{wch:20},{wch:14},{wch:18},{wch:18}];
   var wb=XLSX.utils.book_new();
