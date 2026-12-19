@@ -2911,6 +2911,7 @@ function abrirFiltroAjustes(col,btn,ev){
   var r=btn.getBoundingClientRect();
   var pop=document.createElement('div');
   pop.id='popupAjustes';
+  var st=document.createElement('style');st.textContent='#popupAjustes{box-sizing:border-box;max-width:calc(100vw - 16px)} #popupAjustes label{display:flex!important;align-items:center!important;gap:8px!important;justify-content:flex-start!important;text-align:left!important} #popupAjustes input[type=checkbox]{width:16px!important;height:16px!important;margin:0!important;flex:0 0 16px!important;float:none!important;position:static!important}';pop.appendChild(st);
   pop.style.cssText='position:fixed;z-index:9999;background:#fff;color:#111;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.25);padding:14px;width:260px;left:'+Math.min(r.left,window.innerWidth-280)+'px;top:'+(r.bottom+6)+'px;font-family:inherit';
   var html='<div onclick="limpiarPopupAjustes()" style="color:#dc2626;font-weight:700;font-size:13px;cursor:pointer;margin-bottom:10px">✕ Borrar filtro de '+nombre+'</div>';
   html+='<input placeholder="Buscar..." oninput="buscarPopupAjustes(this.value)" style="width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #d1d5db;border-radius:8px;margin-bottom:10px">';
