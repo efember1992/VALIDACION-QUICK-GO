@@ -2880,6 +2880,61 @@ function limpiarPopupAjustes(){
   document.getElementById('popupAjustes').remove();
   aplicarFiltrosAjustes();
 }
+ function aplicarFiltrosAjustes(){
+  document.querySelectorAll('#tablaAjustes tr').forEach(function(tr){
+    var ok=true;
+    Object.keys(filtrosAjustesSel).forEach(function(col){
+      if(!filtrosAjustesSel[col].has(valorCeldaAjustes(tr,Number(col)))) ok=false;
+    });
+    tr.style.display=ok?'':'none';
+  });
+  var tb=document.getElementById('tablaAjustes'); if(!tb) return;
+  var thead=tb.closest('table').querySelector('thead');
+  Array.from(thead.rows[0].cells).forEach(function(th,i){
+    var b=th.querySelector('.btn-filtro'); if(!b) return;
+    if(filtrosAjustesSel[i]){ b.style.background='#f59e0b'; b.style.color='#fff'; b.style.borderRadius='4px'; }
+    else { b.style.background=''; b.style.color=''; }
+  });
+}
+function abrirFiltroAjustes(col,btn,ev){
+  ev.stopPropagation();
+  var viejo=document.getElementById('popupAjustes'); if(viejo) viejo.remove();
+  var valores=[];
+  document.querySelectorAll('#tablaAjustes tr').forEach(function(tr){
+    var v=valorCeldaAjustes(tr,col);
+    if(valores.indexOf(v)===-1) valores.push(v);
+  });
+  valores.sort();
+  var sel=filtrosAjustesSel[col]?new Set(filtrosAjustesSel[col]):new Set(valores);
+  window._popAj={col:col,valores:valores,sel:sel};
+  var nombre=btn.parentElement.innerText.replace('▼','').trim();
+  var r=btn.getBoundingClientRect();
+  var pop=document.createElement('div');
+  pop.id='popupAjustes';
+  pop.style.cssText='position:fixed;z-index:9999;background:#fff;color:#111;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.25);padding:14px;width:260px;left:'+Math.min(r.left,window.innerWidth-280)+'px;top:'+(r.bottom+6)+'px;font-family:inherit';
+  var html='<div onclick="limpiarPopupAjustes()" style="color:#dc2626;font-weight:700;font-size:13px;cursor:pointer;margin-bottom:10px">✕ Borrar filtro de '+nombre+'</div>';
+  html+='<input placeholder="Buscar..." oninput="buscarPopupAjustes(this.value)" style="width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #d1d5db;border-radius:8px;margin-bottom:10px">';
+  html+='<label style="display:block;font-size:13px;font-weight:600;padding:3px 0"><input type="checkbox" checked onchange="todoPopupAjustes(this.checked)"> (Seleccionar todo)</label>';
+  html+='<div id="listaPopupAjustes" style="max-height:190px;overflow:auto;margin:6px 0 12px">';
+  valores.forEach(function(v,i){
+    html+='<label data-v="'+v.toLowerCase().replace(/"/g,'')+'" style="display:block;font-size:13px;padding:3px 0"><input type="checkbox" '+(sel.has(v)?'checked':'')+' onchange="togglePopupAjustes('+i+',this.checked)"> '+(v||'(Vacío)').replace(/</g,'&lt;')+'</label>';
+  });
+  html+='</div><div style="display:flex;justify-content:flex-end;gap:8px">';
+  html+='<button onclick="document.getElementById(\'popupAjustes\').remove()" style="padding:8px 14px;border:1px solid #d1d5db;background:#fff;border-radius:8px;cursor:pointer">Cancelar</button>';
+  html+='<button onclick="aplicarPopupAjustes()" style="padding:8px 16px;border:none;background:#16a34a;color:#fff;font-weight:700;border-radius:8px;cursor:pointer">ACEPTAR</button></div>';
+  pop.innerHTML=html;
+  document.body.appendChild(pop);
+}
+function buscarPopupAjustes(q){
+  q=q.toLowerCase();
+  document.querySelectorAll('#listaPopupAjustes label').forEach(function(l){
+    l.style.display=l.dataset.v.indexOf(q)===-1?'none':'block';
+  });
+}
+function todoPopupAjustes(checked){
+  window._popAj.sel=checked?new Set(window._popAj.valores):new Set();
+  document.querySelectorAll('#listaPopupAjustes input').forEach(function(c){ c.checked=checked; });
+}
   function dibujarAjustesQG(){
   var totalExtras=ajustesListaQG.reduce(function(s,a){ return s+(a.HORAS_EXTRAS||0); },0);
   document.getElementById('totalAjustes').innerText=ajustesListaQG.length;
