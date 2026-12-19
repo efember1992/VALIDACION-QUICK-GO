@@ -843,12 +843,12 @@
   <div class="tabs" role="tablist">
     <button id="t-cecos" class="on" onclick="showU('cecos')" role="tab">1. CECOS</button>
     <button id="t-horas" onclick="showU('horas')" role="tab">2. HORAS EXTRAS</button>
-<button id="t-export" onclick="window.open('https://cafam.smartquick.com.co/visitas/inicio.php','_blank')" role="tab">3. EXPORTABLE</button>
-<button id="t-valid" onclick="window.open('https://docs.google.com/spreadsheets/d/124c8dQ2KWRRv_O1KE8pfIR2eidM2zwUYbcPX8-wg2m0/edit?gid=1867432885#gid=1867432885','_blank')" role="tab">4. VALIDACION</button>
-<button id="t-qg1" onclick="window.open('https://app.quick.com.co/es/operations','_blank')" role="tab">5. EXPORTABLE QUICK GO</button>
-<button id="t-qg2" onclick="window.open('https://docs.google.com/spreadsheets/d/1GvTvt2cXuSUhsF60xcFouPVznRn-8LEgCVNOB8Rb1zA/edit?gid=1052030411#gid=1052030411','_blank')" role="tab">6. PEGAR ID</button>    <button id="t-qg3" onclick="showU('qg3')" role="tab">7. FILTRAR</button>
-<button id="t-qg4" onclick="window.open('https://docs.google.com/spreadsheets/d/1N_G9njnFTpcRhTI24Q9adsx49nlYZoE10ekeIKbUS3k/edit?gid=411381978#gid=411381978','_blank')" role="tab">8. AJUSTES / HORAS EXTRAS</button>  </div>
-</div>
+<button id="t-export" onclick="showTab('export')" role="tab">3. EXPORTABLE</button>
+<button id="t-valid" onclick="showTab('valid')" role="tab">4. VALIDACION</button>
+<button id="t-qg1" onclick="showTab('qg1')" role="tab">5. EXPORTABLE QUICK GO</button>
+<button id="t-qg2" onclick="showTab('qg2')" role="tab">6. PEGAR ID</button>
+<button id="t-qg3" onclick="showTab('qg3')" role="tab">7. PLANTILLA RESPUESTA</button>
+<button id="t-qg4" onclick="showTab('qg4')" role="tab">8. AJUSTES / HORAS EXTRAS</button>/div>
 
 <div class="container">
   <!-- 1. CECOS -->
@@ -923,6 +923,7 @@
   <!-- 3. EXPORTABLE CAFAM -->
   <div id="p-export" class="card" style="display:none">
     <h2>📥 3. EXPORTABLE CAFAM</h2>
+    <a class="btn btnGuardar" href="https://cafam.smartquick.com.co/visitas/inicio.php" target="_blank" style="display:inline-block;text-decoration:none;margin:0 0 12px">🔗 Abrir EXPORTABLE</a>
     <div class="dropzone" onclick="document.getElementById('fileExp').click()">
       <p style="margin:0 0 12px">
         <b style="font-size:14px">Adjuntar Exportable (.xlsx, .xls, .csv, .tsv)</b><br>
@@ -943,6 +944,7 @@
   <!-- 4. VALIDACION -->
   <div id="p-valid" class="card" style="display:none">
     <h2>✅ 4. VALIDACIÓN</h2>
+    <a class="btn btnGuardar" href="https://docs.google.com/spreadsheets/d/124c8dQ2KWRRv_O1KE8pfIR2eidM2zwUYbcPX8-wg2m0/edit?gid=1867432885#gid=1867432885" target="_blank" style="display:inline-block;text-decoration:none;margin:0 0 12px">🔗 Abrir VALIDACIÓN</a>
     <div class="inst">
       <b>Fórmulas:</b> AM = AL - Descuento | U = AM + S (si aprobado). Llegada HH:MM. Exporta 3 hojas: VALIDACIÓN, ADICIONALES, EXPORTABLE FILTRADO.
     </div>
@@ -1001,6 +1003,7 @@
   <!-- 5. EXPORTABLE QUICK GO -->
   <div id="p-qg1" class="card" style="display:none">
     <h2>🚀 5. EXPORTABLE QUICK GO</h2>
+    <a class="btn btnGuardar" href="https://app.quick.com.co/es/operations" target="_blank" style="display:inline-block;text-decoration:none;margin:0 0 12px">🔗 Abrir EXPORTABLE QUICK GO</a>
     <div id="dropZoneQG" class="dropzone">
       <b style="font-size:14px">Arrastra aquí el último servicereport</b><br>
       <small class="muted-note">O clic aquí, o copia el archivo y pégalo con Ctrl + V</small><br>
@@ -1037,6 +1040,7 @@
   <!-- 6. PEGAR ID -->
   <div id="p-qg2" class="card" style="display:none">
     <h2>📋 6. PEGAR ID</h2>
+    <a class="btn btnGuardar" href="https://docs.google.com/spreadsheets/d/1GvTvt2cXuSUhsF60xcFouPVznRn-8LEgCVNOB8Rb1zA/edit?gid=1052030411#gid=1052030411" target="_blank" style="display:inline-block;text-decoration:none;margin:0 0 12px">🔗 Abrir PEGAR ID</a>
     <div class="toolbar">
       <button class="btn btn-blue" onclick="document.getElementById('fileInput2').click()">⬆️ Adjuntar lista</button>
       <input type="file" id="fileInput2" accept=".xlsx,.xls,.csv,.txt" onchange="cargarListaQG(event)" style="display:none">
@@ -1109,6 +1113,7 @@
   <!-- 8. AJUSTES / HORAS EXTRAS -->
   <div id="p-qg4" class="card" style="display:none">
     <h2>🧮 8. AJUSTES / HORAS EXTRAS</h2>
+    <a class="btn btnGuardar" href="https://docs.google.com/spreadsheets/d/1N_G9njnFTpcRhTI24Q9adsx49nlYZoE10ekeIKbUS3k/edit?gid=411381978#gid=411381978" target="_blank" style="display:inline-block;text-decoration:none;margin:0 0 12px">🔗 Abrir AJUSTES / HORAS EXTRAS</a>
     <p class="muted-note" style="margin-bottom:12px">
       <b>RETARDO</b> = Columna O de la Malla (LLEGADA TARDE). Si llega tarde, se descuenta de HORAS A PAGAR. En pantalla ves GANANCIAS. En Excel sale MOTIVO + PAGO A QUICKER + VALOR AJUSTE.
     </p>
