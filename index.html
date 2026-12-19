@@ -3018,11 +3018,12 @@ renderQG();
 
   var ultimoEnviado = "";
   var subiendo = false;
+    var listo = false;
 
   function subir(){
     var datos = fotoLocal();
     var texto = JSON.stringify(datos);
-    if(texto===ultimoEnviado || subiendo) return;
+       if(!listo || texto===ultimoEnviado || subiendo) return;
     if(Object.keys(datos).length===0) return;
     subiendo = true;
     var ahora = new Date().toISOString();
@@ -3071,7 +3072,7 @@ renderQG();
     var hayLocal = Object.keys(local).length > 0;
     var miFecha = localStorage.getItem("NUBE_ACTUALIZADO") || "";
 
-    if(filas.length && filas[0].actualizado > miFecha && (!hayLocal || miFecha)){
+        if(filas.length && filas[0].actualizado > miFecha){
       var datos = filas[0].datos || {};
       var borrar = [];
       for(var i=0;i<localStorage.length;i++){
@@ -3084,6 +3085,7 @@ renderQG();
       console.log("☁️ Datos bajados de la nube");
       location.reload();
     }else{
+                listo = true;
       ultimoEnviado = "";
       subir();
     }
