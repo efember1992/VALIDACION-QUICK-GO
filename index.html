@@ -2925,12 +2925,12 @@ function abrirFiltroAjustes(col,btn,ev){
   pop.innerHTML=html;
   var st=document.createElement('style');st.textContent='#popupAjustes{box-sizing:border-box;max-width:calc(100vw - 16px)} #popupAjustes label{display:flex!important;align-items:center!important;gap:8px!important;justify-content:flex-start!important;text-align:left!important} #popupAjustes input[type=checkbox]{width:16px!important;height:16px!important;margin:0!important;flex:0 0 16px!important;float:none!important;position:static!important}';pop.appendChild(st);
   document.body.appendChild(pop);
+  setTimeout(function(){document.addEventListener('click',function cerrarFuera(e){if(!pop.contains(e.target)){pop.remove();document.removeEventListener('click',cerrarFuera);}});},0);
 }
 function buscarPopupAjustes(q){
   q=q.toLowerCase();
   document.querySelectorAll('#listaPopupAjustes label').forEach(function(l){
-    l.style.display=l.dataset.v.indexOf(q)===-1?'none':'block';
-  });
+    l.style.setProperty('display',l.dataset.v.indexOf(q)===-1?'none':'flex','important');  });
 }
 function todoPopupAjustes(checked){
   window._popAj.sel=checked?new Set(window._popAj.valores):new Set();
