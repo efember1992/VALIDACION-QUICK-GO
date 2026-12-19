@@ -2951,7 +2951,7 @@ function todoPopupAjustes(checked){
 
 function exportarAjustesQG(){
   if(!ajustesListaQG.length){ toast('Primero sube Malla, Exportable y pon el Filtro'); return; }
-  var filas=[['Fecha Servicio','ID','Cliente','Motivo Ajuste','PAGO A QUICKER / AJUSTE','VALOR AJUSTE','HORAS A PAGAR','RETARDO','CANTIDAD PEDIDOS']].concat(ajustesListaQG.map(function(a){
+ var filas=[['Fecha_servicio','Id','Cliente','Motivo_ajuste','Pago_a_quicker_ajuste','Valor_ajuste','Horas_a_pagar','Retardo','Cantidad_pedidos']].concat(ajustesListaQG.map(function(a){
     var filaValid=valid.find(function(v){
       return normCed(v.cedula)===normCed(a.CEDULA) && fmtFecha(v.fecha)===fmtFecha(a.FECHA);
     });
