@@ -2979,5 +2979,118 @@ renderHoras();
 renderValid();
 renderQG();
 </script>
+  <script>
+(function(){
+  var SB_URL = "https://cobrmhowemeqcbykwjkr.supabase.co";
+  var SB_KEY = "sb_publishable_i7CRi3XLOQXyZTpvR-f9SQ_zo712xtA";
+
+  var clave = localStorage.getItem("NUBE_CLAVE");
+  if(!clave){
+    clave = prompt("Inventa tu clave de sincronización (la misma en todos tus PC):");
+    if(!clave) return;
+    clave = clave.trim();
+    localStorage.setItem("NUBE_CLAVE", clave);
+  }
+
+  var boton = document.createElement("button");
+  boton.textContent = "☁️";
+  boton.title = "Cambiar clave de sincronización";
+  boton.style.cssText = "position:fixed;right:10px;bottom:10px;z-index:9999;border:none;background:#fff;border-radius:50%;width:38px;height:38px;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer;font-size:18px";
+  boton.onclick = function(){
+    var nueva = prompt("Escribe tu clave de sincronización:", clave);
+    if(nueva && nueva.trim()){
+      localStorage.setItem("NUBE_CLAVE", nueva.trim());
+      localStorage.removeItem("NUBE_ACTUALIZADO");
+      location.reload();
+    }
+  };
+  document.body.appendChild(boton);
+
+  function fotoLocal(){
+    var datos = {};
+    for(var i=0;i<localStorage.length;i++){
+      var k = localStorage.key(i);
+      if(k.indexOf("NUBE_")===0) continue;
+      datos[k] = localStorage.getItem(k);
+    }
+    return datos;
+  }
+
+  var ultimoEnviado = "";
+  var subiendo = false;
+
+  function subir(){
+    var datos = fotoLocal();
+    var texto = JSON.stringify(datos);
+    if(texto===ultimoEnviado || subiendo) return;
+    if(Object.keys(datos).length===0) return;
+    subiendo = true;
+    var ahora = new Date().toISOString();
+    fetch(SB_URL + "/rest/v1/datos_nube", {
+      method: "POST",
+      headers: {
+        "apikey": SB_KEY,
+        "Content-Type": "application/json",
+        "Prefer": "resolution=merge-duplicates"
+      },
+      body: JSON.stringify({clave: clave, datos: datos, actualizado: ahora})
+    }).then(function(r){
+      if(r.ok){
+        ultimoEnviado = texto;
+        localStorage.setItem("NUBE_ACTUALIZADO", ahora);
+        console.log("☁️ Guardado en la nube");
+      }else{
+        console.log("☁️ Error al guardar", r.status);
+      }
+    }).catch(function(e){ console.log("☁️ Sin conexión", e); })
+    .finally(function(){ subiendo = false; });
+  }
+
+  var temporizador = null;
+  function programarSubida(){
+    clearTimeout(temporizador);
+    temporizador = setTimeout(subir, 2000);
+  }
+
+  var setOriginal = localStorage.setItem.bind(localStorage);
+  localStorage.setItem = function(k, v){
+    setOriginal(k, v);
+    if(k.indexOf("NUBE_")!==0) programarSubida();
+  };
+  var removeOriginal = localStorage.removeItem.bind(localStorage);
+  localStorage.removeItem = function(k){
+    removeOriginal(k);
+    if(k.indexOf("NUBE_")!==0) programarSubida();
+  };
+
+  fetch(SB_URL + "/rest/v1/datos_nube?clave=eq." + encodeURIComponent(clave) + "&select=datos,actualizado", {
+    headers: {"apikey": SB_KEY}
+  }).then(function(r){ return r.json(); })
+  .then(function(filas){
+    var local = fotoLocal();
+    var hayLocal = Object.keys(local).length > 0;
+    var miFecha = localStorage.getItem("NUBE_ACTUALIZADO") || "";
+
+    if(filas.length && filas[0].actualizado > miFecha && (!hayLocal || miFecha)){
+      var datos = filas[0].datos || {};
+      var borrar = [];
+      for(var i=0;i<localStorage.length;i++){
+        var k = localStorage.key(i);
+        if(k.indexOf("NUBE_")!==0 && !(k in datos)) borrar.push(k);
+      }
+      borrar.forEach(function(k){ removeOriginal(k); });
+      Object.keys(datos).forEach(function(k){ setOriginal(k, datos[k]); });
+      setOriginal("NUBE_ACTUALIZADO", filas[0].actualizado);
+      console.log("☁️ Datos bajados de la nube");
+      location.reload();
+    }else{
+      ultimoEnviado = "";
+      subir();
+    }
+  }).catch(function(e){ console.log("☁️ No se pudo revisar la nube", e); });
+
+  setInterval(programarSubida, 15000);
+})();
+</script>
 </body>
 </html>
