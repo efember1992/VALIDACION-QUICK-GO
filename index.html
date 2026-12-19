@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
 <style>
+  .watermark{position:fixed;inset:0;margin:auto;width:min(80vw,700px);height:fit-content;opacity:.10;filter:invert(1);mix-blend-mode:multiply;pointer-events:none;z-index:0}
   :root {
     --bg: #f1f5f9;
     --surface: #ffffff;
@@ -839,6 +840,7 @@
 </style>
 </head>
 <body>
+  <img class="watermark" src="logo.jpg.jpeg" alt="">
 
 <header>
   <div class="header-brand">
