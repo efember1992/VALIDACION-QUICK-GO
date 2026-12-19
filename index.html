@@ -3101,5 +3101,15 @@ renderQG();
   setInterval(programarSubida, 15000);
 })();
 </script>
+<script>
+function showW(n){
+  ['cecos','horas','export','valid','qg1','qg2','qg3','qg4'].forEach(function(x){
+    var p=document.getElementById('p-'+x);
+    var t=document.getElementById('t-'+x);
+    if(p) p.style.display = (x===n ? 'block' : 'none');
+    if(t) t.classList.toggle('on', x===n);
+  });
+}
+</script>
 </body>
 </html>
